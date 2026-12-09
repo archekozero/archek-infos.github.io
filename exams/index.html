@@ -106,6 +106,19 @@ h3{font-size:15px;margin:22px 0 8px;color:var(--soft);font-weight:700}
  <div id="plan"></div>
  <h3>Les jours qui viennent</h3>
  <div class="days" id="next"></div>
+ <style>
+ .nt{margin-top:22px;padding:16px;border-radius:18px;background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+ .nt h3{margin:0 0 4px;color:var(--ink);font-size:16px}.nt p{margin:0 0 12px;font-size:14px;color:var(--soft)}
+ .nt .r{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+ .nt select{min-height:44px;border-radius:14px;border:1px solid var(--edge);background:rgba(0,0,0,.3);color:var(--ink);padding:0 10px;font-size:16px}
+ #nmsg{margin-top:10px;font-size:14px;color:var(--a)}
+ </style>
+ <div class="nt" id="notif">
+  <h3>Notifications</h3>
+  <p>Tes 3 blocs chaque jour à l'heure choisie, un rappel la veille à 20h et le matin à 7h de chaque épreuve.</p>
+  <div class="r"><button class="btn p" id="nbtn">Activer les notifs</button><label style="font-size:14px;color:var(--soft)">à <select id="nhour" aria-label="Heure du rappel quotidien"></select></label></div>
+  <div id="nmsg" role="status"></div>
+ </div>
 </section>
 
 <style>
@@ -325,7 +338,7 @@ function subjects(){
  ${tasksOf(s).map(x=>{const on=!!S.done[x.k];return`<div class="task${on?' done':''}"><label>${esc(x.t)}${x.u?`<a href="${esc(x.u)}">Ouvrir dans Drive ↗</a>`:''}${x.custom?`<a href="#" data-rm="${s.id}|${x.custom}">supprimer</a>`:''}</label><button class="chk" data-k="${esc(x.k)}" aria-pressed="${on}" aria-label="Fait">${on?'✓':''}</button></div>`}).join('')}
  <form class="add" data-add="${s.id}"><input placeholder="Ajouter un chapitre…" aria-label="Nouveau chapitre"><button class="btn">Ajouter</button></form></details>`}).join('');
 }
-const render=()=>{header();plan();exams();subjects()};
+let render=()=>{header();plan();exams();subjects()};
 
 document.addEventListener('click',e=>{
  const c=e.target.closest('.chk');if(c){const k=c.dataset.k;if(S.done[k])delete S.done[k];else S.done[k]=iso(today0());put('t-'+k.replace(/\./g,'_'),{k,v:S.done[k]||null});render();return}
@@ -354,6 +367,33 @@ $('#tskip').onclick=()=>{next();endAt=Date.now()+secs*1000};
 $('#treset').onclick=()=>{clearInterval(tick);tick=null;ph=0;round=1;tot=secs=1500;$('#tgo').textContent='Démarrer';draw()};
 
 route();render();draw();
+// push notifications (Supabase edge function)
+{const API='https://ohansbwfdtsokrfeczwc.supabase.co/functions/v1/push';
+ let P={on:false,hour:18};try{P=Object.assign(P,JSON.parse(localStorage.getItem('exs5push')||'{}'))}catch(e){}
+ const saveP=()=>{try{localStorage.setItem('exs5push',JSON.stringify(P))}catch(e){}};
+ const sel=$('#nhour');for(let i=6;i<=23;i++)sel.insertAdjacentHTML('beforeend',`<option value="${i}"${i===P.hour?' selected':''}>${i}h</option>`);
+ const msg=t=>{$('#nmsg').textContent=t};
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+ const can='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+ const b64=s=>{const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+ const payload=sub=>({sub:sub.toJSON(),hour:P.hour,
+  plan:buildPlan(14).map(d=>({date:iso(d.day),items:d.picks.map(x=>x.task.t+' ('+x.s.name+')')})),
+  events:events().filter(x=>x.d>=today0()).map(x=>({date:iso(x.d),title:x.s.name+(x.label?' – '+x.label.split(' (')[0]:''),time:x.e.time||'',room:x.e.room||''}))});
+ async function sync(test){if(!P.on||!can)return;const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();if(!sub){P.on=false;saveP();ui();return}
+  const b=payload(sub);if(test)b.test=true;await fetch(API+'?a=sub',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})}
+ function ui(){$('#nbtn').textContent=P.on?'Désactiver':'Activer les notifs';$('#nbtn').classList.toggle('p',!P.on);
+  if(!can)msg(ios&&!standalone?'Sur iPhone : ajoute d\'abord l\'app à l\'écran d\'accueil (Partager → Sur l\'écran d\'accueil), puis ouvre-la depuis l\'icône.':'Ton navigateur ne gère pas les notifications.');
+  else if(P.on)msg('Activées ✓ · rappel quotidien à '+P.hour+'h');else msg('')}
+ $('#nbtn').onclick=async()=>{if(!can){ui();return}
+  try{if(P.on){const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){await fetch(API+'?a=unsub',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})});await sub.unsubscribe()}P.on=false;saveP();ui();return}
+   msg('Activation…');const perm=await Notification.requestPermission();if(perm!=='granted'){msg('Notifications refusées. Tu peux les réautoriser dans Réglages → Notifications → Exams S5.');return}
+   const reg=await navigator.serviceWorker.ready,key=(await (await fetch(API+'?a=key')).json()).key;
+   let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(key)});
+   P.on=true;saveP();await sync(true);ui()}catch(e){msg('Oups, l\'activation a échoué. Réessaie dans un instant.');console.error(e)}};
+ sel.onchange=()=>{P.hour=+sel.value;saveP();ui();sync(false).catch(()=>{})};
+ let t=null;const _render=render;render=()=>{_render();clearTimeout(t);t=setTimeout(()=>sync(false).catch(()=>{}),1500)};
+ ui();if(P.on)sync(false).catch(()=>{});}
+
 
 
 }
@@ -367,6 +407,7 @@ route();render();draw();
    if(sh){sh.l+=1;const k=sh.l*sh.v,g=x.createLinearGradient(sh.x+k,sh.y+k*.45,sh.x+k-120,sh.y+k*.45-54);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(1,'rgba(255,255,255,0)');x.globalAlpha=1;x.strokeStyle=g;x.lineWidth=2;x.beginPath();x.moveTo(sh.x+k,sh.y+k*.45);x.lineTo(sh.x+k-120,sh.y+k*.45-54);x.stroke();if(sh.l>40)sh=null}
    requestAnimationFrame(frame)}};
  init();addEventListener('resize',()=>{init();if(red)frame(0)});requestAnimationFrame(frame)}
+
 </script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
