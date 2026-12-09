@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Exams S5">
+<meta name="theme-color" content="#03040a">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Mes exams S5</title>
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm mission-control for a student — confident, precise, a little playful
+   IDEA: a spacecraft HUD — the session is a mission, each exam a waypoint on the countdown dial
+   PICTURE: a radial dial (one tick per day to the last exam, progress arc) + a horizontal waypoint timeline
+   COLOUR and TYPE: void #05070c, glass panels, mint #7CFFD4 + electric blue #5B8CFF; Unbounded for numbers/titles, Manrope body
+   LAYOUT: phone column, HUD hero, glass cards, floating glass tab bar */
+:root{color-scheme:dark;--bg:#05070c;--bg2:#0b1020;--glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.09);--edge:rgba(160,200,255,.16);--ink:#eaf2ff;--soft:#8c9bbd;--a:#7CFFD4;--b:#5B8CFF;--red:#ff6b8a;--paper:#0d1324;--line:rgba(160,200,255,.12);--rule:rgba(255,255,255,.08)}
+*{box-sizing:border-box;min-width:0}
+html{background:#03040a}
+body{margin:0;color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-bottom:calc(104px + env(safe-area-inset-bottom));min-height:100vh;background:transparent}
+#space{position:fixed;inset:0;width:100%;height:100%;z-index:-2;display:block}
+.neb{position:fixed;inset:-20%;z-index:-3;pointer-events:none;background:radial-gradient(40% 30% at 78% 12%,rgba(91,140,255,.5),transparent 70%),radial-gradient(35% 28% at 12% 38%,rgba(170,90,255,.35),transparent 70%),radial-gradient(45% 30% at 60% 72%,rgba(124,255,212,.16),transparent 70%),radial-gradient(30% 22% at 90% 85%,rgba(255,107,138,.12),transparent 70%),#03040a;animation:drift 90s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(-3%,2%,0) scale(1.06)}}
+.planet{position:fixed;z-index:-1;pointer-events:none;width:min(120vw,720px);aspect-ratio:1;border-radius:50%;left:50%;bottom:calc(170px - min(120vw,720px));transform:translateX(-50%);background:radial-gradient(circle at 50% 8%,rgba(160,200,255,.55),rgba(60,90,200,.25) 14%,rgba(8,12,30,.95) 38%,#03040a 60%);box-shadow:0 -6px 60px rgba(91,140,255,.45),inset 0 10px 30px rgba(170,210,255,.35)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px;position:relative}
+.u{font-family:Unbounded,Manrope,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="neb"></div><canvas id="space" aria-hidden="true"></canvas><div class="planet"></div>
+
+<style>
+.top{padding:calc(env(safe-area-inset-top) + 16px) 0 6px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top h1{margin:0;font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--soft)}.top h1 b{color:var(--ink)}
+.top small{font-size:13px;color:var(--soft);padding:6px 10px;border:1px solid var(--edge);border-radius:99px;background:var(--glass);white-space:nowrap}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:center;padding:8px 0 4px}
+#hud{position:relative;aspect-ratio:1;width:100%;max-width:260px}
+#hud svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 18px rgba(91,140,255,.35))}
+#hud .trk{fill:none;stroke:rgba(255,255,255,.07);stroke-width:6}
+#hud .prg{fill:none;stroke:url(#gq);stroke-width:6;stroke-linecap:round;transform:rotate(-90deg);transform-origin:120px 120px;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
+#hud .tk{stroke:rgba(255,255,255,.14);stroke-width:2;stroke-linecap:round}
+#hud .tk.on{stroke:var(--a)}#hud .tk.ex{stroke:var(--red);stroke-width:3}
+#hud .core{fill:rgba(10,16,34,.85);stroke:var(--edge)}
+.hc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.hc b{font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(44px,15vw,66px);line-height:1;background:linear-gradient(135deg,#fff,var(--a));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hc span{font-size:13px;color:var(--soft);margin-top:4px}
+#cd{display:flex;flex-direction:column;gap:4px}
+#cd .k{font-size:13px;color:var(--a);font-weight:700}
+#cd b{font-family:Unbounded,sans-serif;font-weight:500;font-size:clamp(18px,5.2vw,24px);line-height:1.15;text-wrap:balance}
+#cd em{font-style:normal;font-size:14px;color:var(--red);font-weight:700}
+#cd .w{font-size:14px;color:var(--soft)}
+.stat{margin-top:10px;padding:10px 12px;border:1px solid var(--edge);border-radius:14px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.stat b{font-family:Unbounded,sans-serif;font-size:20px}.stat span{display:block;font-size:13px;color:var(--soft)}
+#tl{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x proximity;margin:14px -16px 0;padding:16px 16px 6px;scrollbar-width:none;position:relative}
+#tl::-webkit-scrollbar{display:none}
+.tp{flex:none;width:104px;scroll-snap-align:start;position:relative;padding-top:18px}
+.tp::before{content:"";position:absolute;top:5px;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--line),var(--line))}
+.tp i{position:absolute;top:0;left:0;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--c);box-shadow:0 0 10px var(--c)}
+.tp b{display:block;font-size:13px;font-family:Unbounded,sans-serif;font-weight:500}.tp span{display:block;font-size:13px;color:var(--soft);line-height:1.25;padding-right:10px}
+.tp.past{opacity:.35}.tp.nx i{background:var(--c);transform:scale(1.25)}.tp.nx b{color:var(--a)}
+#sync{font-size:13px;color:var(--red);min-height:0}
+@media(max-width:360px){.hero{grid-template-columns:1fr}#hud{margin:auto;max-width:220px}}
+</style>
+<header class="wrap">
+ <div class="top"><h1><b>EXAMS S5</b> · ING1 Info · EILCO</h1><small id="today"></small></div>
+ <div class="hero">
+  <div id="hud"></div>
+  <div><div id="cd"></div><div class="stat"><b id="gpct">0 %</b><span id="gsub">progression globale</span></div></div>
+ </div>
+ <div id="tl" aria-label="Frise des épreuves"></div>
+ <div id="sync"></div>
+</header>
+
+<style>
+.view{display:none;padding-top:14px}.view.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-family:Unbounded,sans-serif;font-weight:500;font-size:24px;line-height:1.15;margin:10px 0 4px;text-wrap:balance}
+.sub{color:var(--soft);font-size:14px;margin:0 0 14px}
+.card,.blk,.day,.sj{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.blk{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px;border-radius:18px;margin-bottom:10px;position:relative;overflow:hidden}
+.blk::after{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--c,var(--a));box-shadow:0 0 12px var(--c,var(--a))}
+.blk .n{font-family:Unbounded,sans-serif;font-size:22px;color:var(--soft);text-align:center}
+.blk b{display:block;font-size:16px;line-height:1.3}.blk span{font-size:14px;color:var(--soft)}
+.blk a,.task a{color:var(--a)}
+.chk{width:44px;height:44px;border-radius:14px;border:1.5px solid var(--edge);background:rgba(255,255,255,.04);display:grid;place-items:center;font-size:18px;font-weight:800;transition:.2s}
+.chk[aria-pressed=true]{background:linear-gradient(135deg,var(--a),var(--b));color:#04101a;border-color:transparent;box-shadow:0 0 18px rgba(124,255,212,.45)}
+.done b,.done label{text-decoration:line-through;opacity:.5}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px;}
+.days{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 12px;margin:0 -16px;scrollbar-width:none}
+.day{flex:none;width:156px;scroll-snap-align:start;border-radius:16px;padding:12px}
+.day h4{margin:0 0 6px;font-size:13px;color:var(--a);font-weight:700}.day li{font-size:13px;margin:5px 0;list-style:none;line-height:1.3}.day ul{margin:0;padding:0}
+.empty{padding:18px;border:1px dashed var(--edge);border-radius:16px;color:var(--soft)}
+h3{font-size:15px;margin:22px 0 8px;color:var(--soft);font-weight:700}
+</style>
+<main class="wrap">
+<section class="view" id="v-today">
+ <h2>Aujourd'hui, 3 blocs</h2>
+ <p class="sub">Calculé selon ce qu'il te reste et la date de chaque épreuve. Coche au fur et à mesure.</p>
+ <div id="plan"></div>
+ <h3>Les jours qui viennent</h3>
+ <div class="days" id="next"></div>
+</section>
+
+<style>
+.ex{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.ex .d{text-align:center;line-height:1;padding:8px 0;border-radius:14px;background:var(--glass);border:1px solid var(--edge)}.ex .d b{display:block;font-family:Unbounded,sans-serif;font-size:22px;font-weight:500}.ex .d span{font-size:12px;color:var(--soft)}
+.ex .t b{display:block;line-height:1.25}.ex .t span{font-size:14px;color:var(--soft)}
+.mini{height:4px;background:rgba(255,255,255,.08);border-radius:4px;margin-top:8px;overflow:hidden}.mini i{display:block;height:100%;box-shadow:0 0 8px currentColor}
+.btn{min-height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--edge);background:var(--glass);font-weight:700;font-size:14px}
+.btn.p{background:linear-gradient(135deg,var(--a),var(--b));color:#04101a;border:0}
+.ex.past{opacity:.4}.lab{font-size:13px;color:var(--red);font-weight:700}
+</style>
+<section class="view" id="v-exams">
+ <h2>Calendrier des épreuves</h2>
+ <p class="sub">Dates tirées de ton emploi du temps ADE (ING1 Informatique). Touche « Modifier » pour corriger.</p>
+ <div id="exlist"></div>
+</section>
+
+<style>
+.sj{border-radius:18px;margin-bottom:12px;overflow:hidden}
+.sj>summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:16px;cursor:pointer;align-items:center}
+.sj summary::-webkit-details-marker{display:none}
+.sj>summary b{font-size:16px}.sj>summary span{font-size:13px;color:var(--soft)}
+.pct{font-family:Unbounded,sans-serif;font-size:18px;color:var(--a)}
+.task{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:10px;align-items:center;padding:8px 16px;border-top:1px solid var(--line)}
+.task label{font-size:15px}.task a{font-size:13px;display:block}
+.add{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.add input{flex:1;min-height:44px;border:1px solid var(--edge);border-radius:14px;padding:0 12px;background:rgba(0,0,0,.25);font-size:16px}
+.links{padding:0 16px 12px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px}.links a{color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:99px;border:1px solid var(--edge);background:rgba(255,255,255,.04)}
+.fi{margin:0 16px 12px;border:1px solid rgba(124,255,212,.25);border-radius:14px;padding:10px 12px;background:rgba(124,255,212,.05)}.fi summary{font-weight:800;cursor:pointer;min-height:28px;color:var(--a)}.fi p{font-size:15px;margin:10px 0}.fi p b{color:var(--ink);display:block}
+</style>
+<section class="view" id="v-subj">
+ <h2>Matières et annales</h2>
+ <p class="sub">Cours et annales de ton Drive et de tes mails. Ajoute tes chapitres pour affiner le planning.</p>
+ <div id="sjlist"></div>
+</section>
+
+<style>
+.timer{display:grid;place-items:center;padding:10px 0 4px}
+.ring{width:min(72vw,280px);aspect-ratio:1;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg);filter:drop-shadow(0 0 16px rgba(124,255,212,.35))}
+.ring .lbl{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .lbl b{font-family:Unbounded,sans-serif;font-size:clamp(40px,13vw,58px);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ring .lbl span{display:block;color:var(--soft);font-size:14px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.tips{padding-left:18px;color:var(--soft)}.tips li{margin:6px 0;font-size:15px}
+</style>
+<section class="view" id="v-focus">
+ <h2>Mode focus</h2>
+ <p class="sub">25 min de travail, 5 min de pause. Après 4 tours, grande pause de 15 min.</p>
+ <div class="timer"><div class="ring">
+  <svg viewBox="0 0 100 100"><defs><linearGradient id="gq2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CFFD4"/><stop offset="1" stop-color="#5B8CFF"/></linearGradient></defs><circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="5"/><circle id="arc" cx="50" cy="50" r="45" fill="none" stroke="url(#gq2)" stroke-width="5" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="0"/></svg>
+  <div class="lbl"><div><b id="tm">25:00</b><span id="tph">Travail · tour 1</span></div></div>
+ </div></div>
+ <div class="row"><button class="btn p" id="tgo">Démarrer</button><button class="btn" id="tskip">Passer</button><button class="btn" id="treset">Remettre à zéro</button></div>
+ <ul class="tips">
+  <li>Téléphone en mode Concentration pendant les 25 min.</li>
+  <li>Annales : fais-les en temps réel, puis corrige.</li>
+  <li>La veille d'une épreuve : fiches seulement, pas de nouveau chapitre.</li>
+ </ul>
+</section>
+</main>
+
+<style>
+.tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:536px;margin:0 auto;background:rgba(14,20,38,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--edge);border-radius:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));z-index:5;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.tabs a{min-height:64px;display:grid;place-items:center;text-decoration:none;color:var(--soft);font-size:12px;font-weight:700}
+.tabs a svg{width:22px;height:22px;display:block;margin:0 auto 3px}
+.tabs a[aria-current=page]{color:var(--a)}.tabs a[aria-current=page] svg{filter:drop-shadow(0 0 6px var(--a))}
+.ov{position:fixed;inset:0;background:rgba(2,4,10,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:flex-end;z-index:9}.ov.on{display:flex}
+.pane{background:#0d1428;border:1px solid var(--edge);width:100%;max-width:560px;margin:0 auto;border-radius:24px 24px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+.pane h3{margin:0 0 12px;font-size:18px;color:var(--ink)}
+.fld{display:block;margin-bottom:12px;font-size:14px;color:var(--soft)}
+.fld input{display:block;width:100%;min-height:46px;margin-top:4px;border:1px solid var(--edge);border-radius:14px;padding:0 12px;background:rgba(0,0,0,.3);font-size:16px;color:var(--ink)}
+</style>
+<nav class="tabs" aria-label="Sections">
+ <a href="#today"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Aujourd'hui</span></a>
+ <a href="#exams"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="4"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Épreuves</span></a>
+ <a href="#matieres"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Matières</span></a>
+ <a href="#focus"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg>Focus</span></a>
+</nav>
+<div class="ov" id="ov"><form class="pane" id="exf">
+ <h3 id="exft">Modifier</h3>
+ <label class="fld">Date<input type="date" id="fdate"></label>
+ <label class="fld">Heure<input type="time" id="ftime"></label>
+ <label class="fld">Salle / lieu<input type="text" id="froom" placeholder="ex. Amphi A022" autocomplete="off"></label>
+ <div class="row" style="justify-content:flex-end"><button type="button" class="btn" id="fcancel">Annuler</button><button class="btn p">Enregistrer</button></div>
+</form></div>
+
+<script>
+
+{
+const D=id=>'https://drive.google.com/file/d/'+id+'/view',F=id=>'https://drive.google.com/drive/folders/'+id;
+const M=id=>'https://mail.google.com/mail/#search/guirat';
+const SUBJ=[
+ {id:'droit',name:"Droit de l'entreprise",c:'#9fb3ff',ex:{date:'2027-01-07',time:'09:00–10:00',room:'A022 Amphi / A105'},
+  links:[['Cours + sujet 2025 (mail M. Guirat)',M('1a0be4f1975525e2')],['Dossier Drive',F('1YJhw9p77tH78fKILfpPCGk7Im_VNKTLt')]],
+  fiche:[
+   ['Le droit de l\'entreprise','Ensemble des règles qui encadrent la création, la vie et la disparition des entreprises. Il mélange droit commercial, des sociétés, du travail, fiscal, de l\'environnement et de la consommation. But : sécuriser les acteurs et protéger entrepreneur, partenaires, salariés et société.'],
+   ['Sources','Constitution, lois (Code de commerce, Code du travail), règlements (décrets, arrêtés), jurisprudence, conventions collectives.'],
+   ['Personne morale','Entité à qui le droit donne des droits et des obligations distincts de ses membres. Conditions : volonté collective, objet licite, organisation (statuts, organes), immatriculation (RCS pour une société). Attributs : patrimoine propre, capacité, siège, nationalité, responsabilité. L\'entreprise en soi n\'a pas la personnalité juridique : c\'est la personne qui l\'exploite qui l\'a.'],
+   ['Acteurs','Dirigeants (gèrent et représentent), associés/actionnaires (apports, dividendes, vote en AG, info), salariés (lien de subordination), partenaires externes (fournisseurs, clients, banques, État).'],
+   ['Formes','EI (pas de personnalité morale, IR). EURL / SASU (un seul associé). SNC (responsabilité illimitée et solidaire). SARL (2 à 100 associés). SA : 2 actionnaires min (7 si cotée), capital min 37 000 €, CA + DG ou directoire + conseil de surveillance, commissaire aux comptes obligatoire. SAS : souple, président obligatoire.'],
+   ['Contrat','Art. 1101 C. civ. : accord de volontés qui crée, modifie, transmet ou éteint des obligations. Validité (art. 1128) : consentement, capacité, contenu licite et certain. Principes : force obligatoire (1103), bonne foi (1104), liberté contractuelle (1102). Contrat de société : apports + participation aux résultats + affectio societatis.'],
+   ['Difficultés et fin','Préventif : mandat ad hoc, conciliation, sauvegarde. Cessation des paiements = actif disponible insuffisant pour les dettes exigibles, à déclarer sous 45 jours. Puis redressement judiciaire (plan) ou liquidation judiciaire. Étapes de la fin : dissolution, liquidation, radiation du RCS.'],
+   ['Pièges du cas pratique 2025','Un mineur (17 ans) n\'a pas la capacité pour s\'engager seul. En SA, l\'apport en industrie (expérience, réseau) n\'est pas admis au capital. Le DG est révocable à tout moment par le CA. 4 mois de salaires impayés : vérifier la cessation des paiements.']],
+  tasks:[['s1','Séance 1 : définition, sources, personne morale, acteurs'],['s2','Séance 2 : formes juridiques (EI, SARL, SA, SAS…)'],['s3','Séance 3 : fonctionnement de la SA, contrat, contrat de société'],['s4','Séance 4 : difficultés, procédures collectives, fin de vie'],['fiche','Apprendre la fiche express (ci-dessous)'],['annale','Sujet 2025 en 1 h chrono (5 questions de cours + cas SA)',M('1a0be4f1975525e2')]]},
+ {id:'mgmt',name:'Management de projets',c:'#ff6fb5',ex:{date:'2027-01-11',time:'13:15–15:15',room:'salle à confirmer'},
+  extra:[{t:'Contrôle continu (TD1 13h15–15h15 · TD2 15h30–17h30)',date:'2026-12-15',room:'A105'}],
+  links:[['Cours 14 h (mail M. Guirat)',M('1a0be4f1975525e2')]],
+  fiche:[
+   ['Projet','Effort temporaire pour créer un produit, un service ou un résultat unique (PMBOK). Temporaire, unique, sous contraintes. À distinguer d\'une opération (activité répétitive). Cycle : initiation → planification → exécution → clôture.'],
+   ['Démarrage','Cahier des charges : contexte, objectifs SMART (spécifique, mesurable, atteignable, réaliste, temporel), contraintes (temps, budget, ressources, technique, légal), livrables. Charte projet : document court qui officialise le lancement (objectif, budget, délais, acteurs).'],
+   ['Structurer','Périmètre (inclus / exclu) → livrables → WBS (découpage hiérarchique : projet, phases, lots de travail) → tâches et enchaînement → Gantt.'],
+   ['Planifier','Gantt : tâches sur un axe de temps. Dépendances FS, SS, FF, SF. Chemin critique : suite de tâches qui fixe la durée minimale ; un retard dessus retarde tout le projet.'],
+   ['Coûts, qualité, risques','Coûts humains, matériels, logiciels. Qualité : prévention, contrôle, correction. Risques : identifier → évaluer (probabilité × impact) → mitiger (éviter, réduire, transférer, accepter).'],
+   ['Suivi et clôture','Suivi de l\'avancement, du budget et des délais, plus un plan de communication par public. Clôture : livraison, validation, archivage, puis RETEX (forces, faiblesses, leçons).']],
+  tasks:[['m12','Modules 1–2 : projet, cycle de vie, CdC, SMART, charte'],['m3','Module 3 : WBS et structuration'],['m4','Module 4 : Gantt, dépendances, chemin critique'],['m5','Module 5 : coûts, qualité, risques'],['m67','Modules 6–7 : suivi, communication, clôture, RETEX'],['ex','S\'entraîner : faire un WBS + Gantt d\'un mini-projet'],['fiche','Apprendre la fiche express']]},
+ {id:'maths',name:'Ingénierie Mathématique 1',c:'#5b9dff',ex:{date:'2027-01-13',time:'13:30–15:30',room:'A022 Amphi'},links:[['Dossier annales',F('1zqnpyMShyDuNgHnMuYnLU8PIOVmZDXcC')]],tasks:[
+  ['cours','Relire le cours (Fourier, Gram-Schmidt, intégrales)'],['fiche','Fiche de formules'],['td','Refaire les TD'],
+  ['cc1819','CC 2018-2019',D('1H6ESpEglRKpTDlJVj1PlNBAH7a4dMgWX')],['cc1920','CC 2019-2020',D('1Q5h8cydjUdCWNAEgeFXLkaxy93ki_jM4')],
+  ['cc2021','CC 2020-2021',D('1nYXkNRG9-ssBrPJZTdmCKdUcMvfJNOsg')],['ex2021','Examen 2020-2021',D('19KNDpDSuqljZajYVElsQI23SNojInHD8')],
+  ['ex2223','Examen 2022-2023',D('1Au7mv8MzFkzTbr5EI-kNJYZWVJhUz7rW')],['cc2324','CC 2023-2024',D('1dXn_ra3YjS4utq6l0wc3pz8wZjO7Iynk')],
+  ['ex2324','Examen 2023-2024',D('1Q_Tg01XhLSn3xM0QHbaZK3LUwZRLaLFL')]]},
+ {id:'be',name:"Bureau d'étude",c:'#ffd166',ex:{date:'2027-01-18',time:'soutenances du 18 au 22/01',room:'ton créneau est à confirmer'},links:[],tasks:[['rapport','Finir le rapport'],['slides','Préparer les slides'],['repet','Répéter la soutenance (chrono)']]},
+ {id:'bdd',name:'Bases de données',c:'#ffa94d',ex:{date:'2027-01-25',time:'13:30–15:30',room:'A022 Amphi / A117'},links:[['Cours',F('1dBxBr5UDB5_8xu5UJuqllaFNtZYcEzDp')],['Dossier',F('1LVspoTYZbpXX4zzRqE88cub9Gg5tC-pn')]],tasks:[
+  ['cours','Relire le cours'],['fiche','Fiche SQL + modèle relationnel'],['td','Refaire les requêtes des TD']]},
+ {id:'anglais',name:'Anglais LV1',c:'#ff8a5c',ex:{date:'2027-01-25',time:'10:15–12:15',room:'A105 + Grand Amphi'},
+  extra:[{t:'Contrôle (groupe A. Podvin)',date:'2027-01-04',time:'10:15–12:15',room:'A117'}],links:[],tasks:[['vocab','Revoir le vocabulaire des TD'],['oral','Préparer l\'oral / l\'expression'],['cc','Réviser pour le contrôle du 04/01 (si groupe Podvin)']]},
+ {id:'gestion',name:"Gestion de l'entreprise",c:'#5ee08a',ex:{date:'2027-01-26',time:'13:30–15:30',room:'A022 Amphi / A105'},
+  links:[['Cours + sujet 2025 (mail M. Guirat)',M('1a0be4f1975525e2')],['Dossier Drive',F('1xn6Ha56nMyStJV6oUA5Lthlhq__Tem4V')]],
+  fiche:[
+   ['Entreprise','Organisation qui combine des ressources humaines, financières et matérielles pour produire des biens ou services. Finalités : économiques (rentabilité, pérennité), sociales (emploi, bien-être), sociétales (RSE). Système ouvert : entrées → transformation → sorties, en échange avec son environnement.'],
+   ['Parties prenantes','Internes : salariés, dirigeants, actionnaires. Externes : clients, fournisseurs, banques, État. Cycle de vie : création, croissance, maturité, déclin.'],
+   ['Environnement','PESTEL (politique, économique, social, technologique, écologique, légal) pour le macro-environnement. Micro-environnement : clients, fournisseurs, concurrents, nouveaux entrants, substituts.'],
+   ['Structures','Hiérarchique : clair mais lent. Fonctionnelle (par métier) : expertise mais cloisonnement. Divisionnelle (produit, marché, zone) : autonomie mais coûts. Matricielle : coopération mais double hiérarchie. En réseau : souple mais dépendant des partenaires.'],
+   ['Finance','Bilan : actif (ce qu\'elle possède) et passif (capitaux propres + dettes). Résultat = produits − charges. Liquidité = actifs CT / dettes CT. Endettement = dettes / capitaux propres. Charges fixes (loyer, salaires) ≠ charges variables (matières, énergie selon l\'activité).'],
+   ['Marketing','Segmentation → ciblage → positionnement. Mix 4P : produit, prix, place (distribution), promotion (communication).'],
+   ['RH et stratégie','Maslow (physiologique → sécurité → appartenance → estime → accomplissement). Herzberg : facteurs d\'hygiène vs facteurs de motivation. Recrutement : besoin → sourcing → sélection → intégration. Stratégie : vision, mission, valeurs, SWOT.'],
+   ['Calcul du sujet 2025','CA 1 000 000 €, charges fixes 150 000 €, charges variables 220 000 € → résultat net (simplifié) = 1 000 000 − 150 000 − 220 000 = 630 000 €.']],
+  tasks:[['t1','Thème 1 : entreprise, finalités, système ouvert, parties prenantes'],['t2','Thème 2 : PESTEL et structures organisationnelles'],['t3','Thème 3 : bilan, résultat, ratios, marketing mix'],['t4','Thème 4 : RH, Maslow/Herzberg, stratégie, SWOT'],['fiche','Apprendre la fiche express'],['annale','Sujet 2025 en 2 h (cours + cas CEG : organigramme, PESTEL, RSE, résultat)',M('1a0be4f1975525e2')]]},
+ {id:'infoind',name:'Informatique industrielle',c:'#7fd1ff',ex:{date:'2027-01-26',time:'09:00–11:00',room:'salle d\'examen'},links:[],tasks:[['cours','Relire les CM'],['td','Refaire les TD'],['tp','Revoir les TP']]},
+ {id:'elec',name:'Systèmes électroniques',c:'#3ff0d8',ex:{date:'2027-01-27',time:'13:30–15:30',room:'salle à confirmer'},links:[['Cours',F('1BqEftKTsMeBqiglrMALgC31y1haeqAQn')],['Dossier',F('1Ouc-BY1_W0rMHl2RAV0JCsV1pnK2pSct')],['Moodle','https://moodle.univ-littoral.fr/course/view.php?id=3690']],tasks:[
+  ['cours','Relire les CM d\'électronique analogique'],['fiche','Fiche de formules'],['td','Refaire les TD'],['tp','Revoir le TP1']]},
+ {id:'lv2',name:'LV2',c:'#d98cff',ex:{date:'2027-01-27',time:'09:00–11:00',room:'A022 Amphi'},links:[],tasks:[['rev','Réviser le vocabulaire et la grammaire']]},
+ {id:'algo',name:'Algorithmique avancée & C',c:'#ff5d6c',ex:{date:'2027-01-28',time:'09:30–11:30',room:'salle à confirmer'},links:[['Annales',F('1lbm2RvFVrvDi7Fu9ISBjHj0B_4MhczhX')],['DS',F('1Y1h9QcL1nAwvTb6Kib8Wbvka9bYDMPLA')],['Corrections TP',F('1LN4AIa0wvCj0oHgnnfat2X0-dp9eEu6X')]],tasks:[
+  ['cours','Relire le cours (listes, tas, hachage, arbres)'],['fiche','Fiche structures + complexités'],['tp','Refaire les TP en C sans regarder'],
+  ['ex2223','Examen 2022-2023 (2 h)',D('1RTzAYeBkFwteUEX9i9aIPPzZQBQ1ma2B')],['ex2324','Examen 2023-2024 (2 h)',D('11yB-4pCRchx8SNJTUQBC6Z9S5xDzsdcl')]]},
+ {id:'se',name:"Systèmes d'exploitation",c:'#b388ff',ex:{date:'2027-01-29',time:'08:00–10:00',room:'A022 Amphi / A105'},links:[['Dossier',F('12IZ_YwCJToi4fMfHISBKs6Yu8zkpgv7b')]],tasks:[
+  ['cours','Relire le cours'],['fiche','Fiche commandes et notions clés'],['tp','Revoir les TP et ton compte-rendu']]}
+];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const today0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const diff=(a,b)=>Math.round((a-b)/864e5);
+const JOURS=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'],MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const fmt=d=>JOURS[d.getDay()]+' '+d.getDate()+' '+MOIS[d.getMonth()];
+// state
+let S={done:{},exams:{},custom:{}};
+try{const r=localStorage.getItem('exs5');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+let db=null,uid=null;
+const saveLocal=()=>{try{localStorage.setItem('exs5',JSON.stringify(S))}catch(e){}};
+const put=(k,v)=>{saveLocal();if(db&&uid)db.collection('data/users/'+uid).doc(k).set(v).catch(()=>{$('#sync').textContent='Sauvegarde en ligne impossible pour le moment : gardé sur cet appareil.'})};
+const tasksOf=s=>s.tasks.map(t=>({k:s.id+'.'+t[0],t:t[1],u:t[2]})).concat((S.custom[s.id]||[]).map(c=>({k:s.id+'.c'+c.id,t:c.t,custom:c.id})));
+const prog=s=>{const ts=tasksOf(s),d=ts.filter(t=>S.done[t.k]).length;return{d,n:ts.length,p:ts.length?d/ts.length:0}};
+const exOf=s=>Object.assign({},s.ex||{},S.exams[s.id]||{});
+const exDate=s=>{const e=exOf(s);return e.date?parse(e.date):null};
+const events=()=>{const L=[];SUBJ.forEach(s=>{const e=exOf(s);if(e.date)L.push({s,d:parse(e.date),e,main:true});(s.extra||[]).forEach(x=>L.push({s,d:parse(x.date),e:x,label:x.t}))});return L.sort((a,b)=>a.d-b.d)};
+
+function header(){
+ const t=today0();$('#today').textContent=fmt(t);
+ const all=events(),up=all.filter(x=>x.d>=t),last=all.length?all[all.length-1].d:t;
+ let d=0,n=0;SUBJ.forEach(s=>{const p=prog(s);d+=p.d;n+=p.n});const g=n?d/n:0;
+ $('#gpct').textContent=Math.round(g*100)+' %';$('#gsub').textContent=d+'/'+n+' tâches';
+ const span=Math.max(1,diff(last,t)),nx=up[0],nd=nx?diff(nx.d,t):0;
+ // ticks: one per day until the last exam; lit = days left before next exam; exam days marked
+ const examDays=new Set(all.map(x=>diff(x.d,t)));
+ const N=Math.min(span,90),cx=120,cy=120;let ticks='';
+ for(let i=0;i<N;i++){const a=-Math.PI/2+i/N*2*Math.PI,ex=examDays.has(i),r1=ex?84:88,r2=99;
+  const cls=ex?'tk ex':(i<nd?'tk on':'tk');ticks+=`<line class="${cls}" x1="${(cx+r1*Math.cos(a)).toFixed(1)}" y1="${(cy+r1*Math.sin(a)).toFixed(1)}" x2="${(cx+r2*Math.cos(a)).toFixed(1)}" y2="${(cy+r2*Math.sin(a)).toFixed(1)}"/>`}
+ const C=2*Math.PI*108;
+ $('#hud').innerHTML=`<svg viewBox="0 0 240 240" aria-hidden="true"><defs><linearGradient id="gq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CFFD4"/><stop offset="1" stop-color="#5B8CFF"/></linearGradient></defs>
+  <circle cx="120" cy="120" r="108" class="trk"/><circle cx="120" cy="120" r="108" class="prg" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-g)).toFixed(1)}"/>
+  ${ticks}<circle cx="120" cy="120" r="72" class="core"/></svg>
+  <div class="hc"><b>${nx?(nd===0?'J‑0':nd):'—'}</b><span>${nx?(nd===0?'aujourd\'hui':nd===1?'jour':'jours'):'rien de prévu'}</span></div>`;
+ $('#cd').innerHTML=nx?`<span class="k">Prochaine épreuve</span><b>${esc(nx.s.name)}</b>${nx.label?`<em>${esc(nx.label.split(' (')[0])}</em>`:''}<span class="w">${fmt(nx.d)}${nx.e.time?' · '+esc(nx.e.time):''}${nx.e.room?'<br>'+esc(nx.e.room):''}</span>`:'<span class="k">Session terminée</span><b>Bravo 🎉</b>';
+ $('#tl').innerHTML=all.map(x=>{const k=diff(x.d,t);return`<div class="tp${k<0?' past':''}${x===nx?' nx':''}" style="--c:${x.s.c}"><i></i><b>${x.d.getDate()} ${MOIS[x.d.getMonth()]}</b><span>${esc(x.s.name)}</span></div>`}).join('');
+ const nxEl=document.querySelector('#tl .nx');if(nxEl)$('#tl').scrollLeft=Math.max(0,nxEl.offsetLeft-24);
+}
+// planner: greedy by remaining work / days left
+const nextD=(s,day)=>[exDate(s),...(s.extra||[]).map(x=>parse(x.date))].filter(d=>d&&d>day).sort((a,b)=>a-b)[0]||null;
+function buildPlan(days){
+ const t=today0(),rem={},left={};
+ SUBJ.forEach(s=>{rem[s.id]=tasksOf(s).filter(x=>!S.done[x.k]||S.done[x.k]===iso(t)).map(x=>x)});
+ const out=[];
+ for(let i=0;i<days;i++){const day=new Date(t);day.setDate(t.getDate()+i);const picks=[];
+  const cand=SUBJ.filter(s=>rem[s.id].length).filter(s=>{const d=exDate(s);return!d||d>day}).map(s=>{const d=nextD(s,day);const dl=d?Math.max(1,diff(d,day)):21;return{s,score:rem[s.id].length/dl+(d&&diff(d,day)<=2?5:0)}}).sort((a,b)=>b.score-a.score);
+  for(const c of cand.slice(0,3)){picks.push({s:c.s,task:rem[c.s.id].shift()})}
+  out.push({day,picks})}
+ return out;
+}
+function plan(){
+ const P=buildPlan(8),t=iso(today0());
+ const p0=P[0].picks;
+ $('#plan').innerHTML=p0.length?p0.map((x,i)=>{const on=!!S.done[x.task.k];return`<div class="blk${on?' done':''}" style="--c:${x.s.c}"><div class="n">${i+1}</div><div><b>${esc(x.task.t)}</b><span><i class="dot" style="background:${x.s.c}"></i>${esc(x.s.name)}</span>${x.task.u?` · <a href="${esc(x.task.u)}">ouvrir</a>`:''}</div><button class="chk" data-k="${esc(x.task.k)}" aria-pressed="${on}" aria-label="Fait">${on?'✓':''}</button></div>`}).join(''):'<div class="empty">Tout est coché. Repos mérité 🙂</div>';
+ $('#next').innerHTML=P.slice(1).map(d=>`<div class="day"><h4>${fmt(d.day)}</h4><ul>${d.picks.map(x=>`<li><i class="dot" style="background:${x.s.c}"></i>${esc(x.task.t)}</li>`).join('')||'<li>Libre</li>'}</ul></div>`).join('');
+}
+function exams(){
+ const t=today0();
+ $('#exlist').innerHTML=events().map(({s,d,e,label,main})=>{const p=prog(s),n=diff(d,t);
+  return`<div class="ex${n<0?' past':''}"><div class="d"><b>${d.getDate()}</b><span>${MOIS[d.getMonth()]}</span></div><div class="t"><b>${esc(s.name)}</b>${label?`<span class="lab">${esc(label)}</span><br>`:''}<span>${n<0?'passé':n===0?'aujourd\'hui':'dans '+n+' j'}${e.time?' · '+esc(e.time):''}${e.room?' · '+esc(e.room):''}</span>${main?`<div class="mini"><i style="width:${Math.round(p.p*100)}%;background:${s.c};color:${s.c}"></i></div>`:''}</div>${main?`<button class="btn" data-ed="${s.id}">Modifier</button>`:'<span></span>'}</div>`}).join('');
+}
+function subjects(){
+ const open=new Set([...document.querySelectorAll('.sj[open]')].map(x=>x.dataset.id));
+ $('#sjlist').innerHTML=SUBJ.map(s=>{const p=prog(s);return`<details class="sj" data-id="${s.id}"${open.has(s.id)?' open':''}><summary><div><b><i class="dot" style="background:${s.c}"></i>${esc(s.name)}</b><br><span>${p.d}/${p.n} fait</span></div><span class="pct">${Math.round(p.p*100)} %</span></summary>
+ ${s.fiche?`<details class="fi"><summary>Fiche express</summary>${s.fiche.map(f=>`<p><b>${esc(f[0])}</b> ${esc(f[1])}</p>`).join('')}</details>`:''}
+ ${s.links.length?`<div class="links">${s.links.map(l=>`<a href="${esc(l[1])}">${esc(l[0])} ↗</a>`).join('')}</div>`:''}
+ ${tasksOf(s).map(x=>{const on=!!S.done[x.k];return`<div class="task${on?' done':''}"><label>${esc(x.t)}${x.u?`<a href="${esc(x.u)}">Ouvrir dans Drive ↗</a>`:''}${x.custom?`<a href="#" data-rm="${s.id}|${x.custom}">supprimer</a>`:''}</label><button class="chk" data-k="${esc(x.k)}" aria-pressed="${on}" aria-label="Fait">${on?'✓':''}</button></div>`}).join('')}
+ <form class="add" data-add="${s.id}"><input placeholder="Ajouter un chapitre…" aria-label="Nouveau chapitre"><button class="btn">Ajouter</button></form></details>`}).join('');
+}
+const render=()=>{header();plan();exams();subjects()};
+
+document.addEventListener('click',e=>{
+ const c=e.target.closest('.chk');if(c){const k=c.dataset.k;if(S.done[k])delete S.done[k];else S.done[k]=iso(today0());put('t-'+k.replace(/\./g,'_'),{k,v:S.done[k]||null});render();return}
+ const ed=e.target.closest('[data-ed]');if(ed){openEd(ed.dataset.ed);return}
+ const rm=e.target.closest('[data-rm]');if(rm){e.preventDefault();const[sid,id]=rm.dataset.rm.split('|');S.custom[sid]=(S.custom[sid]||[]).filter(x=>String(x.id)!==id);put('c-'+sid,{items:S.custom[sid]});render()}
+});
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-add]');if(!f)return;e.preventDefault();const v=f.querySelector('input').value.trim();if(!v)return;const sid=f.dataset.add;(S.custom[sid]=S.custom[sid]||[]).push({id:Date.now(),t:v.slice(0,120)});put('c-'+sid,{items:S.custom[sid]});render();const i=document.querySelector(`[data-add="${sid}"] input`);i&&i.focus()});
+let edId=null;
+function openEd(id){edId=id;const s=SUBJ.find(x=>x.id===id),e=exOf(s);$('#exft').textContent=s.name;$('#fdate').value=e.date||'';$('#ftime').value=/^\d\d:\d\d$/.test(e.time||'')?e.time:(e.time||'').slice(0,5).match(/^\d\d:\d\d$/)?(e.time||'').slice(0,5):'';$('#froom').value=e.room||'';$('#ov').classList.add('on');$('#fdate').focus()}
+const close=()=>$('#ov').classList.remove('on');
+$('#fcancel').onclick=close;$('#ov').onclick=e=>{if(e.target.id==='ov')close()};
+$('#exf').onsubmit=e=>{e.preventDefault();S.exams[edId]={date:$('#fdate').value,time:$('#ftime').value,room:$('#froom').value.trim().slice(0,60)};put('e-'+edId,S.exams[edId]);close();render()};
+
+// tabs
+const V={today:'v-today',exams:'v-exams',matieres:'v-subj',focus:'v-focus'};
+function route(){const h=(location.hash||'#today').slice(1),k=V[h]?h:'today';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===V[k]));document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+k)&&a.setAttribute('aria-current','page'));window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+
+// pomodoro
+const PH=[['Travail',25],['Pause',5]];let ph=0,round=1,secs=1500,tot=1500,tick=null;
+const draw=()=>{$('#tm').textContent=pad(Math.floor(secs/60))+':'+pad(secs%60);$('#tph').textContent=(ph?(round%4===0?'Grande pause':'Pause'):'Travail')+' · tour '+round;$('#arc').setAttribute('stroke-dashoffset',(282.7*(1-secs/tot)).toFixed(1));$('#arc').setAttribute('stroke',ph?'var(--b)':'url(#gq2)')};
+const next=()=>{if(ph){ph=0;round++}else ph=1;tot=secs=(ph?(round%4===0?15:5):25)*60;draw()};
+let endAt=0;
+$('#tgo').onclick=()=>{if(tick){clearInterval(tick);tick=null;$('#tgo').textContent='Reprendre';return}endAt=Date.now()+secs*1000;$('#tgo').textContent='Pause';tick=setInterval(()=>{secs=Math.max(0,Math.round((endAt-Date.now())/1000));if(!secs){next();endAt=Date.now()+secs*1000;try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}}draw()},500)};
+$('#tskip').onclick=()=>{next();endAt=Date.now()+secs*1000};
+$('#treset').onclick=()=>{clearInterval(tick);tick=null;ph=0;round=1;tot=secs=1500;$('#tgo').textContent='Démarrer';draw()};
+
+route();render();draw();
+
+
+}
+
+// starfield
+{const c=document.getElementById('space'),x=c.getContext('2d');let W,H,st=[],sh=null,last=0;const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const init=()=>{const r=Math.min(2,devicePixelRatio||1);W=c.width=innerWidth*r;H=c.height=innerHeight*r;const n=Math.round(innerWidth*innerHeight/900);st=[];for(let i=0;i<n;i++){const z=Math.random();st.push({x:Math.random()*W,y:Math.random()*H,r:(z*z*z*1.3+.25)*r,a:.35+Math.random()*.65,p:Math.random()*6.28,s:.4+Math.random()*1.4,h:Math.random()<.12?(Math.random()<.5?'200,220,255':'255,220,200'):'255,255,255'})}};
+ const frame=t=>{if(t-last<50&&!red){requestAnimationFrame(frame);return}last=t;x.clearRect(0,0,W,H);
+  for(const s of st){const tw=red?1:.65+.35*Math.sin(s.p+t/1000*s.s);x.globalAlpha=s.a*tw;x.fillStyle=`rgb(${s.h})`;x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fill();if(s.r>1.2*(W/innerWidth)){x.globalAlpha=s.a*tw*.08;x.beginPath();x.arc(s.x,s.y,s.r*2.6,0,6.283);x.fill()}}
+  if(!red){if(!sh&&Math.random()<.004)sh={x:Math.random()*W*.8,y:Math.random()*H*.4,v:W/90,l:0};
+   if(sh){sh.l+=1;const k=sh.l*sh.v,g=x.createLinearGradient(sh.x+k,sh.y+k*.45,sh.x+k-120,sh.y+k*.45-54);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(1,'rgba(255,255,255,0)');x.globalAlpha=1;x.strokeStyle=g;x.lineWidth=2;x.beginPath();x.moveTo(sh.x+k,sh.y+k*.45);x.lineTo(sh.x+k-120,sh.y+k*.45-54);x.stroke();if(sh.l>40)sh=null}
+   requestAnimationFrame(frame)}};
+ init();addEventListener('resize',()=>{init();if(red)frame(0)});requestAnimationFrame(frame)}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>
