@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#03040a">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Mes exams S5</title>
-<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -38,7 +38,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 
 <style>
 .top{padding:calc(env(safe-area-inset-top) + 16px) 0 6px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.top h1{margin:0;font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--soft)}.top h1 b{color:var(--ink)}
+.top h1{margin:0;font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--soft)}.top h1 b{color:var(--ink)}.top h1{display:flex;align-items:center;gap:10px}.top h1 img{width:34px;height:34px;border-radius:9px;flex:none}
 .top small{font-size:13px;color:var(--soft);padding:6px 10px;border:1px solid var(--edge);border-radius:99px;background:var(--glass);white-space:nowrap}
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:center;padding:8px 0 4px}
 #hud{position:relative;aspect-ratio:1;width:100%;max-width:260px}
@@ -69,7 +69,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 @media(max-width:360px){.hero{grid-template-columns:1fr}#hud{margin:auto;max-width:220px}}
 </style>
 <header class="wrap">
- <div class="top"><h1><b>EXAMS S5</b> · ING1 Info · EILCO</h1><small id="today"></small></div>
+ <div class="top"><h1><img class="logo" src="icon-192.png" alt=""><span><b>EXAMS S5</b> · ING1 Info · EILCO</span></h1><small id="today"></small></div>
  <div class="hero">
   <div id="hud"></div>
   <div><div id="cd"></div><div class="stat"><b id="gpct">0 %</b><span id="gsub">progression globale</span></div></div>
