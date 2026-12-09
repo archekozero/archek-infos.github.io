@@ -18,14 +18,14 @@
    PICTURE: a radial dial (one tick per day to the last exam, progress arc) + a horizontal waypoint timeline
    COLOUR and TYPE: void #05070c, glass panels, mint #7CFFD4 + electric blue #5B8CFF; Unbounded for numbers/titles, Manrope body
    LAYOUT: phone column, HUD hero, glass cards, floating glass tab bar */
-:root{color-scheme:dark;--bg:#05070c;--bg2:#0b1020;--glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.09);--edge:rgba(160,200,255,.16);--ink:#eaf2ff;--soft:#8c9bbd;--a:#7CFFD4;--b:#5B8CFF;--red:#ff6b8a;--paper:#0d1324;--line:rgba(160,200,255,.12);--rule:rgba(255,255,255,.08)}
+:root{color-scheme:dark;--bg:#05070c;--bg2:#0b1020;--glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.09);--edge:rgba(160,200,255,.16);--ink:#eaf2ff;--soft:#8c9bbd;--a:#7CFFD4;--b:#5B8CFF;--red:#c9d3e6;--paper:#0d1324;--line:rgba(160,200,255,.12);--rule:rgba(255,255,255,.08)}
 *{box-sizing:border-box;min-width:0}
 html{background:#03040a}
 body{margin:0;color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-bottom:calc(104px + env(safe-area-inset-bottom));min-height:100vh;background:transparent}
 #space{position:fixed;inset:0;width:100%;height:100%;z-index:-2;display:block}
-.neb{position:fixed;inset:-20%;z-index:-3;pointer-events:none;background:radial-gradient(40% 30% at 78% 12%,rgba(91,140,255,.5),transparent 70%),radial-gradient(35% 28% at 12% 38%,rgba(170,90,255,.35),transparent 70%),radial-gradient(45% 30% at 60% 72%,rgba(124,255,212,.16),transparent 70%),radial-gradient(30% 22% at 90% 85%,rgba(255,107,138,.12),transparent 70%),#03040a;animation:drift 90s ease-in-out infinite alternate}
+.neb{position:fixed;inset:-20%;z-index:-3;pointer-events:none;background:radial-gradient(45% 30% at 80% 10%,rgba(120,140,180,.16),transparent 70%),radial-gradient(40% 30% at 10% 45%,rgba(120,140,180,.08),transparent 70%),#03040a;animation:drift 90s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate3d(-3%,2%,0) scale(1.06)}}
-.planet{position:fixed;z-index:-1;pointer-events:none;width:min(120vw,720px);aspect-ratio:1;border-radius:50%;left:50%;bottom:calc(170px - min(120vw,720px));transform:translateX(-50%);background:radial-gradient(circle at 50% 8%,rgba(160,200,255,.55),rgba(60,90,200,.25) 14%,rgba(8,12,30,.95) 38%,#03040a 60%);box-shadow:0 -6px 60px rgba(91,140,255,.45),inset 0 10px 30px rgba(170,210,255,.35)}
+.planet{position:fixed;z-index:-1;pointer-events:none;width:min(120vw,720px);aspect-ratio:1;border-radius:50%;left:50%;bottom:calc(170px - min(120vw,720px));transform:translateX(-50%);background:radial-gradient(circle at 50% 8%,rgba(220,230,245,.22),rgba(40,50,70,.4) 16%,#05070c 40%,#03040a 60%);box-shadow:0 -4px 40px rgba(200,215,240,.12),inset 0 8px 24px rgba(220,230,245,.14)}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--a);outline-offset:3px}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px;position:relative}
@@ -42,19 +42,19 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .top small{font-size:13px;color:var(--soft);padding:6px 10px;border:1px solid var(--edge);border-radius:99px;background:var(--glass);white-space:nowrap}
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:center;padding:8px 0 4px}
 #hud{position:relative;aspect-ratio:1;width:100%;max-width:260px}
-#hud svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 18px rgba(91,140,255,.35))}
+#hud svg{width:100%;height:100%;display:block;}
 #hud .trk{fill:none;stroke:rgba(255,255,255,.07);stroke-width:6}
 #hud .prg{fill:none;stroke:url(#gq);stroke-width:6;stroke-linecap:round;transform:rotate(-90deg);transform-origin:120px 120px;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
 #hud .tk{stroke:rgba(255,255,255,.14);stroke-width:2;stroke-linecap:round}
-#hud .tk.on{stroke:var(--a)}#hud .tk.ex{stroke:var(--red);stroke-width:3}
+#hud .tk.on{stroke:var(--a)}#hud .tk.ex{stroke:#fff;stroke-width:3}
 #hud .core{fill:rgba(10,16,34,.85);stroke:var(--edge)}
 .hc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.hc b{font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(44px,15vw,66px);line-height:1;background:linear-gradient(135deg,#fff,var(--a));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hc b{font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(44px,15vw,66px);line-height:1;color:#fff}
 .hc span{font-size:13px;color:var(--soft);margin-top:4px}
 #cd{display:flex;flex-direction:column;gap:4px}
 #cd .k{font-size:13px;color:var(--a);font-weight:700}
 #cd b{font-family:Unbounded,sans-serif;font-weight:500;font-size:clamp(18px,5.2vw,24px);line-height:1.15;text-wrap:balance}
-#cd em{font-style:normal;font-size:14px;color:var(--red);font-weight:700}
+#cd em{font-style:normal;font-size:14px;color:var(--soft);font-weight:700}
 #cd .w{font-size:14px;color:var(--soft)}
 .stat{margin-top:10px;padding:10px 12px;border:1px solid var(--edge);border-radius:14px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .stat b{font-family:Unbounded,sans-serif;font-size:20px}.stat span{display:block;font-size:13px;color:var(--soft)}
@@ -62,9 +62,9 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 #tl::-webkit-scrollbar{display:none}
 .tp{flex:none;width:104px;scroll-snap-align:start;position:relative;padding-top:18px}
 .tp::before{content:"";position:absolute;top:5px;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--line),var(--line))}
-.tp i{position:absolute;top:0;left:0;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--c);box-shadow:0 0 10px var(--c)}
+.tp i{position:absolute;top:0;left:0;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--c);}
 .tp b{display:block;font-size:13px;font-family:Unbounded,sans-serif;font-weight:500}.tp span{display:block;font-size:13px;color:var(--soft);line-height:1.25;padding-right:10px}
-.tp.past{opacity:.35}.tp.nx i{background:var(--c);transform:scale(1.25)}.tp.nx b{color:var(--a)}
+.tp.past{opacity:.35}.tp.nx i{background:var(--a);border-color:var(--a);transform:scale(1.25)}.tp.nx b{color:var(--a)}
 #sync{font-size:13px;color:var(--red);min-height:0}
 @media(max-width:360px){.hero{grid-template-columns:1fr}#hud{margin:auto;max-width:220px}}
 </style>
@@ -85,12 +85,12 @@ h2{font-family:Unbounded,sans-serif;font-weight:500;font-size:24px;line-height:1
 .sub{color:var(--soft);font-size:14px;margin:0 0 14px}
 .card,.blk,.day,.sj{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .blk{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px;border-radius:18px;margin-bottom:10px;position:relative;overflow:hidden}
-.blk::after{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--c,var(--a));box-shadow:0 0 12px var(--c,var(--a))}
+.blk::after{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:rgba(255,255,255,.18)}
 .blk .n{font-family:Unbounded,sans-serif;font-size:22px;color:var(--soft);text-align:center}
 .blk b{display:block;font-size:16px;line-height:1.3}.blk span{font-size:14px;color:var(--soft)}
 .blk a,.task a{color:var(--a)}
 .chk{width:44px;height:44px;border-radius:14px;border:1.5px solid var(--edge);background:rgba(255,255,255,.04);display:grid;place-items:center;font-size:18px;font-weight:800;transition:.2s}
-.chk[aria-pressed=true]{background:linear-gradient(135deg,var(--a),var(--b));color:#04101a;border-color:transparent;box-shadow:0 0 18px rgba(124,255,212,.45)}
+.chk[aria-pressed=true]{background:var(--a);color:#04101a;border-color:transparent}
 .done b,.done label{text-decoration:line-through;opacity:.5}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px;}
 .days{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 12px;margin:0 -16px;scrollbar-width:none}
@@ -114,7 +114,7 @@ h3{font-size:15px;margin:22px 0 8px;color:var(--soft);font-weight:700}
 .ex .t b{display:block;line-height:1.25}.ex .t span{font-size:14px;color:var(--soft)}
 .mini{height:4px;background:rgba(255,255,255,.08);border-radius:4px;margin-top:8px;overflow:hidden}.mini i{display:block;height:100%;box-shadow:0 0 8px currentColor}
 .btn{min-height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--edge);background:var(--glass);font-weight:700;font-size:14px}
-.btn.p{background:linear-gradient(135deg,var(--a),var(--b));color:#04101a;border:0}
+.btn.p{background:var(--a);color:#04101a;border:0}
 .ex.past{opacity:.4}.lab{font-size:13px;color:var(--red);font-weight:700}
 </style>
 <section class="view" id="v-exams">
@@ -145,7 +145,7 @@ h3{font-size:15px;margin:22px 0 8px;color:var(--soft);font-weight:700}
 <style>
 .timer{display:grid;place-items:center;padding:10px 0 4px}
 .ring{width:min(72vw,280px);aspect-ratio:1;position:relative}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg);filter:drop-shadow(0 0 16px rgba(124,255,212,.35))}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg);}
 .ring .lbl{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
 .ring .lbl b{font-family:Unbounded,sans-serif;font-size:clamp(40px,13vw,58px);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ring .lbl span{display:block;color:var(--soft);font-size:14px}
@@ -156,7 +156,7 @@ h3{font-size:15px;margin:22px 0 8px;color:var(--soft);font-weight:700}
  <h2>Mode focus</h2>
  <p class="sub">25 min de travail, 5 min de pause. Après 4 tours, grande pause de 15 min.</p>
  <div class="timer"><div class="ring">
-  <svg viewBox="0 0 100 100"><defs><linearGradient id="gq2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CFFD4"/><stop offset="1" stop-color="#5B8CFF"/></linearGradient></defs><circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="5"/><circle id="arc" cx="50" cy="50" r="45" fill="none" stroke="url(#gq2)" stroke-width="5" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="0"/></svg>
+  <svg viewBox="0 0 100 100"><defs><linearGradient id="gq2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CFFD4"/><stop offset="1" stop-color="#7CFFD4"/></linearGradient></defs><circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="5"/><circle id="arc" cx="50" cy="50" r="45" fill="none" stroke="url(#gq2)" stroke-width="5" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="0"/></svg>
   <div class="lbl"><div><b id="tm">25:00</b><span id="tph">Travail · tour 1</span></div></div>
  </div></div>
  <div class="row"><button class="btn p" id="tgo">Démarrer</button><button class="btn" id="tskip">Passer</button><button class="btn" id="treset">Remettre à zéro</button></div>
@@ -199,7 +199,7 @@ h3{font-size:15px;margin:22px 0 8px;color:var(--soft);font-weight:700}
 const D=id=>'https://drive.google.com/file/d/'+id+'/view',F=id=>'https://drive.google.com/drive/folders/'+id;
 const M=id=>'https://mail.google.com/mail/#search/guirat';
 const SUBJ=[
- {id:'droit',name:"Droit de l'entreprise",c:'#9fb3ff',ex:{date:'2027-01-07',time:'09:00–10:00',room:'A022 Amphi / A105'},
+ {id:'droit',name:"Droit de l'entreprise",c:'#c9d3e6',ex:{date:'2027-01-07',time:'09:00–10:00',room:'A022 Amphi / A105'},
   links:[['Cours + sujet 2025 (mail M. Guirat)',M('1a0be4f1975525e2')],['Dossier Drive',F('1YJhw9p77tH78fKILfpPCGk7Im_VNKTLt')]],
   fiche:[
    ['Le droit de l\'entreprise','Ensemble des règles qui encadrent la création, la vie et la disparition des entreprises. Il mélange droit commercial, des sociétés, du travail, fiscal, de l\'environnement et de la consommation. But : sécuriser les acteurs et protéger entrepreneur, partenaires, salariés et société.'],
@@ -211,7 +211,7 @@ const SUBJ=[
    ['Difficultés et fin','Préventif : mandat ad hoc, conciliation, sauvegarde. Cessation des paiements = actif disponible insuffisant pour les dettes exigibles, à déclarer sous 45 jours. Puis redressement judiciaire (plan) ou liquidation judiciaire. Étapes de la fin : dissolution, liquidation, radiation du RCS.'],
    ['Pièges du cas pratique 2025','Un mineur (17 ans) n\'a pas la capacité pour s\'engager seul. En SA, l\'apport en industrie (expérience, réseau) n\'est pas admis au capital. Le DG est révocable à tout moment par le CA. 4 mois de salaires impayés : vérifier la cessation des paiements.']],
   tasks:[['s1','Séance 1 : définition, sources, personne morale, acteurs'],['s2','Séance 2 : formes juridiques (EI, SARL, SA, SAS…)'],['s3','Séance 3 : fonctionnement de la SA, contrat, contrat de société'],['s4','Séance 4 : difficultés, procédures collectives, fin de vie'],['fiche','Apprendre la fiche express (ci-dessous)'],['annale','Sujet 2025 en 1 h chrono (5 questions de cours + cas SA)',M('1a0be4f1975525e2')]]},
- {id:'mgmt',name:'Management de projets',c:'#ff6fb5',ex:{date:'2027-01-11',time:'13:15–15:15',room:'salle à confirmer'},
+ {id:'mgmt',name:'Management de projets',c:'#c9d3e6',ex:{date:'2027-01-11',time:'13:15–15:15',room:'salle à confirmer'},
   extra:[{t:'Contrôle continu (TD1 13h15–15h15 · TD2 15h30–17h30)',date:'2026-12-15',room:'A105'}],
   links:[['Cours 14 h (mail M. Guirat)',M('1a0be4f1975525e2')]],
   fiche:[
@@ -222,18 +222,18 @@ const SUBJ=[
    ['Coûts, qualité, risques','Coûts humains, matériels, logiciels. Qualité : prévention, contrôle, correction. Risques : identifier → évaluer (probabilité × impact) → mitiger (éviter, réduire, transférer, accepter).'],
    ['Suivi et clôture','Suivi de l\'avancement, du budget et des délais, plus un plan de communication par public. Clôture : livraison, validation, archivage, puis RETEX (forces, faiblesses, leçons).']],
   tasks:[['m12','Modules 1–2 : projet, cycle de vie, CdC, SMART, charte'],['m3','Module 3 : WBS et structuration'],['m4','Module 4 : Gantt, dépendances, chemin critique'],['m5','Module 5 : coûts, qualité, risques'],['m67','Modules 6–7 : suivi, communication, clôture, RETEX'],['ex','S\'entraîner : faire un WBS + Gantt d\'un mini-projet'],['fiche','Apprendre la fiche express']]},
- {id:'maths',name:'Ingénierie Mathématique 1',c:'#5b9dff',ex:{date:'2027-01-13',time:'13:30–15:30',room:'A022 Amphi'},links:[['Dossier annales',F('1zqnpyMShyDuNgHnMuYnLU8PIOVmZDXcC')]],tasks:[
+ {id:'maths',name:'Ingénierie Mathématique 1',c:'#c9d3e6',ex:{date:'2027-01-13',time:'13:30–15:30',room:'A022 Amphi'},links:[['Dossier annales',F('1zqnpyMShyDuNgHnMuYnLU8PIOVmZDXcC')]],tasks:[
   ['cours','Relire le cours (Fourier, Gram-Schmidt, intégrales)'],['fiche','Fiche de formules'],['td','Refaire les TD'],
   ['cc1819','CC 2018-2019',D('1H6ESpEglRKpTDlJVj1PlNBAH7a4dMgWX')],['cc1920','CC 2019-2020',D('1Q5h8cydjUdCWNAEgeFXLkaxy93ki_jM4')],
   ['cc2021','CC 2020-2021',D('1nYXkNRG9-ssBrPJZTdmCKdUcMvfJNOsg')],['ex2021','Examen 2020-2021',D('19KNDpDSuqljZajYVElsQI23SNojInHD8')],
   ['ex2223','Examen 2022-2023',D('1Au7mv8MzFkzTbr5EI-kNJYZWVJhUz7rW')],['cc2324','CC 2023-2024',D('1dXn_ra3YjS4utq6l0wc3pz8wZjO7Iynk')],
   ['ex2324','Examen 2023-2024',D('1Q_Tg01XhLSn3xM0QHbaZK3LUwZRLaLFL')]]},
- {id:'be',name:"Bureau d'étude",c:'#ffd166',ex:{date:'2027-01-18',time:'soutenances du 18 au 22/01',room:'ton créneau est à confirmer'},links:[],tasks:[['rapport','Finir le rapport'],['slides','Préparer les slides'],['repet','Répéter la soutenance (chrono)']]},
- {id:'bdd',name:'Bases de données',c:'#ffa94d',ex:{date:'2027-01-25',time:'13:30–15:30',room:'A022 Amphi / A117'},links:[['Cours',F('1dBxBr5UDB5_8xu5UJuqllaFNtZYcEzDp')],['Dossier',F('1LVspoTYZbpXX4zzRqE88cub9Gg5tC-pn')]],tasks:[
+ {id:'be',name:"Bureau d'étude",c:'#c9d3e6',ex:{date:'2027-01-18',time:'soutenances du 18 au 22/01',room:'ton créneau est à confirmer'},links:[],tasks:[['rapport','Finir le rapport'],['slides','Préparer les slides'],['repet','Répéter la soutenance (chrono)']]},
+ {id:'bdd',name:'Bases de données',c:'#c9d3e6',ex:{date:'2027-01-25',time:'13:30–15:30',room:'A022 Amphi / A117'},links:[['Cours',F('1dBxBr5UDB5_8xu5UJuqllaFNtZYcEzDp')],['Dossier',F('1LVspoTYZbpXX4zzRqE88cub9Gg5tC-pn')]],tasks:[
   ['cours','Relire le cours'],['fiche','Fiche SQL + modèle relationnel'],['td','Refaire les requêtes des TD']]},
- {id:'anglais',name:'Anglais LV1',c:'#ff8a5c',ex:{date:'2027-01-25',time:'10:15–12:15',room:'A105 + Grand Amphi'},
+ {id:'anglais',name:'Anglais LV1',c:'#c9d3e6',ex:{date:'2027-01-25',time:'10:15–12:15',room:'A105 + Grand Amphi'},
   extra:[{t:'Contrôle (groupe A. Podvin)',date:'2027-01-04',time:'10:15–12:15',room:'A117'}],links:[],tasks:[['vocab','Revoir le vocabulaire des TD'],['oral','Préparer l\'oral / l\'expression'],['cc','Réviser pour le contrôle du 04/01 (si groupe Podvin)']]},
- {id:'gestion',name:"Gestion de l'entreprise",c:'#5ee08a',ex:{date:'2027-01-26',time:'13:30–15:30',room:'A022 Amphi / A105'},
+ {id:'gestion',name:"Gestion de l'entreprise",c:'#c9d3e6',ex:{date:'2027-01-26',time:'13:30–15:30',room:'A022 Amphi / A105'},
   links:[['Cours + sujet 2025 (mail M. Guirat)',M('1a0be4f1975525e2')],['Dossier Drive',F('1xn6Ha56nMyStJV6oUA5Lthlhq__Tem4V')]],
   fiche:[
    ['Entreprise','Organisation qui combine des ressources humaines, financières et matérielles pour produire des biens ou services. Finalités : économiques (rentabilité, pérennité), sociales (emploi, bien-être), sociétales (RSE). Système ouvert : entrées → transformation → sorties, en échange avec son environnement.'],
@@ -245,14 +245,14 @@ const SUBJ=[
    ['RH et stratégie','Maslow (physiologique → sécurité → appartenance → estime → accomplissement). Herzberg : facteurs d\'hygiène vs facteurs de motivation. Recrutement : besoin → sourcing → sélection → intégration. Stratégie : vision, mission, valeurs, SWOT.'],
    ['Calcul du sujet 2025','CA 1 000 000 €, charges fixes 150 000 €, charges variables 220 000 € → résultat net (simplifié) = 1 000 000 − 150 000 − 220 000 = 630 000 €.']],
   tasks:[['t1','Thème 1 : entreprise, finalités, système ouvert, parties prenantes'],['t2','Thème 2 : PESTEL et structures organisationnelles'],['t3','Thème 3 : bilan, résultat, ratios, marketing mix'],['t4','Thème 4 : RH, Maslow/Herzberg, stratégie, SWOT'],['fiche','Apprendre la fiche express'],['annale','Sujet 2025 en 2 h (cours + cas CEG : organigramme, PESTEL, RSE, résultat)',M('1a0be4f1975525e2')]]},
- {id:'infoind',name:'Informatique industrielle',c:'#7fd1ff',ex:{date:'2027-01-26',time:'09:00–11:00',room:'salle d\'examen'},links:[],tasks:[['cours','Relire les CM'],['td','Refaire les TD'],['tp','Revoir les TP']]},
- {id:'elec',name:'Systèmes électroniques',c:'#3ff0d8',ex:{date:'2027-01-27',time:'13:30–15:30',room:'salle à confirmer'},links:[['Cours',F('1BqEftKTsMeBqiglrMALgC31y1haeqAQn')],['Dossier',F('1Ouc-BY1_W0rMHl2RAV0JCsV1pnK2pSct')],['Moodle','https://moodle.univ-littoral.fr/course/view.php?id=3690']],tasks:[
+ {id:'infoind',name:'Informatique industrielle',c:'#c9d3e6',ex:{date:'2027-01-26',time:'09:00–11:00',room:'salle d\'examen'},links:[],tasks:[['cours','Relire les CM'],['td','Refaire les TD'],['tp','Revoir les TP']]},
+ {id:'elec',name:'Systèmes électroniques',c:'#c9d3e6',ex:{date:'2027-01-27',time:'13:30–15:30',room:'salle à confirmer'},links:[['Cours',F('1BqEftKTsMeBqiglrMALgC31y1haeqAQn')],['Dossier',F('1Ouc-BY1_W0rMHl2RAV0JCsV1pnK2pSct')],['Moodle','https://moodle.univ-littoral.fr/course/view.php?id=3690']],tasks:[
   ['cours','Relire les CM d\'électronique analogique'],['fiche','Fiche de formules'],['td','Refaire les TD'],['tp','Revoir le TP1']]},
- {id:'lv2',name:'LV2',c:'#d98cff',ex:{date:'2027-01-27',time:'09:00–11:00',room:'A022 Amphi'},links:[],tasks:[['rev','Réviser le vocabulaire et la grammaire']]},
- {id:'algo',name:'Algorithmique avancée & C',c:'#ff5d6c',ex:{date:'2027-01-28',time:'09:30–11:30',room:'salle à confirmer'},links:[['Annales',F('1lbm2RvFVrvDi7Fu9ISBjHj0B_4MhczhX')],['DS',F('1Y1h9QcL1nAwvTb6Kib8Wbvka9bYDMPLA')],['Corrections TP',F('1LN4AIa0wvCj0oHgnnfat2X0-dp9eEu6X')]],tasks:[
+ {id:'lv2',name:'LV2',c:'#c9d3e6',ex:{date:'2027-01-27',time:'09:00–11:00',room:'A022 Amphi'},links:[],tasks:[['rev','Réviser le vocabulaire et la grammaire']]},
+ {id:'algo',name:'Algorithmique avancée & C',c:'#c9d3e6',ex:{date:'2027-01-28',time:'09:30–11:30',room:'salle à confirmer'},links:[['Annales',F('1lbm2RvFVrvDi7Fu9ISBjHj0B_4MhczhX')],['DS',F('1Y1h9QcL1nAwvTb6Kib8Wbvka9bYDMPLA')],['Corrections TP',F('1LN4AIa0wvCj0oHgnnfat2X0-dp9eEu6X')]],tasks:[
   ['cours','Relire le cours (listes, tas, hachage, arbres)'],['fiche','Fiche structures + complexités'],['tp','Refaire les TP en C sans regarder'],
   ['ex2223','Examen 2022-2023 (2 h)',D('1RTzAYeBkFwteUEX9i9aIPPzZQBQ1ma2B')],['ex2324','Examen 2023-2024 (2 h)',D('11yB-4pCRchx8SNJTUQBC6Z9S5xDzsdcl')]]},
- {id:'se',name:"Systèmes d'exploitation",c:'#b388ff',ex:{date:'2027-01-29',time:'08:00–10:00',room:'A022 Amphi / A105'},links:[['Dossier',F('12IZ_YwCJToi4fMfHISBKs6Yu8zkpgv7b')]],tasks:[
+ {id:'se',name:"Systèmes d'exploitation",c:'#c9d3e6',ex:{date:'2027-01-29',time:'08:00–10:00',room:'A022 Amphi / A105'},links:[['Dossier',F('12IZ_YwCJToi4fMfHISBKs6Yu8zkpgv7b')]],tasks:[
   ['cours','Relire le cours'],['fiche','Fiche commandes et notions clés'],['tp','Revoir les TP et ton compte-rendu']]}
 ];
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -286,7 +286,7 @@ function header(){
  for(let i=0;i<N;i++){const a=-Math.PI/2+i/N*2*Math.PI,ex=examDays.has(i),r1=ex?84:88,r2=99;
   const cls=ex?'tk ex':(i<nd?'tk on':'tk');ticks+=`<line class="${cls}" x1="${(cx+r1*Math.cos(a)).toFixed(1)}" y1="${(cy+r1*Math.sin(a)).toFixed(1)}" x2="${(cx+r2*Math.cos(a)).toFixed(1)}" y2="${(cy+r2*Math.sin(a)).toFixed(1)}"/>`}
  const C=2*Math.PI*108;
- $('#hud').innerHTML=`<svg viewBox="0 0 240 240" aria-hidden="true"><defs><linearGradient id="gq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CFFD4"/><stop offset="1" stop-color="#5B8CFF"/></linearGradient></defs>
+ $('#hud').innerHTML=`<svg viewBox="0 0 240 240" aria-hidden="true"><defs><linearGradient id="gq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CFFD4"/><stop offset="1" stop-color="#7CFFD4"/></linearGradient></defs>
   <circle cx="120" cy="120" r="108" class="trk"/><circle cx="120" cy="120" r="108" class="prg" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-g)).toFixed(1)}"/>
   ${ticks}<circle cx="120" cy="120" r="72" class="core"/></svg>
   <div class="hc"><b>${nx?(nd===0?'J‑0':nd):'—'}</b><span>${nx?(nd===0?'aujourd\'hui':nd===1?'jour':'jours'):'rien de prévu'}</span></div>`;
@@ -360,7 +360,7 @@ route();render();draw();
 
 // starfield
 {const c=document.getElementById('space'),x=c.getContext('2d');let W,H,st=[],sh=null,last=0;const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const init=()=>{const r=Math.min(2,devicePixelRatio||1);W=c.width=innerWidth*r;H=c.height=innerHeight*r;const n=Math.round(innerWidth*innerHeight/900);st=[];for(let i=0;i<n;i++){const z=Math.random();st.push({x:Math.random()*W,y:Math.random()*H,r:(z*z*z*1.3+.25)*r,a:.35+Math.random()*.65,p:Math.random()*6.28,s:.4+Math.random()*1.4,h:Math.random()<.12?(Math.random()<.5?'200,220,255':'255,220,200'):'255,255,255'})}};
+ const init=()=>{const r=Math.min(2,devicePixelRatio||1);W=c.width=innerWidth*r;H=c.height=innerHeight*r;const n=Math.round(innerWidth*innerHeight/900);st=[];for(let i=0;i<n;i++){const z=Math.random();st.push({x:Math.random()*W,y:Math.random()*H,r:(z*z*z*1.3+.25)*r,a:.35+Math.random()*.65,p:Math.random()*6.28,s:.4+Math.random()*1.4,h:'255,255,255'})}};
  const frame=t=>{if(t-last<50&&!red){requestAnimationFrame(frame);return}last=t;x.clearRect(0,0,W,H);
   for(const s of st){const tw=red?1:.65+.35*Math.sin(s.p+t/1000*s.s);x.globalAlpha=s.a*tw;x.fillStyle=`rgb(${s.h})`;x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fill();if(s.r>1.2*(W/innerWidth)){x.globalAlpha=s.a*tw*.08;x.beginPath();x.arc(s.x,s.y,s.r*2.6,0,6.283);x.fill()}}
   if(!red){if(!sh&&Math.random()<.004)sh={x:Math.random()*W*.8,y:Math.random()*H*.4,v:W/90,l:0};
