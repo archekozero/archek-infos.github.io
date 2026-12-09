@@ -147,11 +147,12 @@ h3{font-size:15px;margin:22px 0 8px;color:var(--soft);font-weight:700}
 .add{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
 .add input{flex:1;min-height:44px;border:1px solid var(--edge);border-radius:14px;padding:0 12px;background:rgba(0,0,0,.25);font-size:16px}
 .links{padding:0 16px 12px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px}.links a{color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:99px;border:1px solid var(--edge);background:rgba(255,255,255,.04)}
+.sec{padding:2px 16px 10px}.sec h4{margin:6px 0 8px;font-size:12px;font-weight:800;color:var(--soft);letter-spacing:.04em}.sec .links{padding:0}.none{margin:0;font-size:14px;color:var(--soft)}.pg{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.pg b{display:block;margin-bottom:4px}.pg ul{margin:0;padding-left:18px}.pg li{font-size:14px;margin:6px 0;color:var(--ink)}
 .fi{margin:0 16px 12px;border:1px solid rgba(124,255,212,.25);border-radius:14px;padding:10px 12px;background:rgba(124,255,212,.05)}.fi summary{font-weight:800;cursor:pointer;min-height:28px;color:var(--a)}.fi p{font-size:15px;margin:10px 0}.fi p b{color:var(--ink);display:block}
 </style>
 <section class="view" id="v-subj">
  <h2>Matières et annales</h2>
- <p class="sub">Cours et annales de ton Drive et de tes mails. Ajoute tes chapitres pour affiner le planning.</p>
+ <p class="sub">Pour chaque matière : le cours, ma fiche de révision, les annales et ta checklist.</p>
  <div id="sjlist"></div>
 </section>
 
@@ -210,10 +211,11 @@ h3{font-size:15px;margin:22px 0 8px;color:var(--soft);font-weight:700}
 
 {
 const D=id=>'https://drive.google.com/file/d/'+id+'/view',F=id=>'https://drive.google.com/drive/folders/'+id;
-const M=id=>'https://mail.google.com/mail/#search/guirat';
+const M=()=>'https://mail.google.com/mail/#search/guirat';
 const SUBJ=[
  {id:'droit',name:"Droit de l'entreprise",c:'#c9d3e6',ex:{date:'2027-01-07',time:'09:00–10:00',room:'A022 Amphi / A105'},
-  links:[['Cours + sujet 2025 (mail M. Guirat)',M('1a0be4f1975525e2')],['Dossier Drive',F('1YJhw9p77tH78fKILfpPCGk7Im_VNKTLt')]],
+  cours:[['Cours 2026 de M. Guirat (mail du 20/09)',M()],['Ancien cours (Drive)',D('1u506tu5P12VKmDJprI6hzkg4KWY5cGH9')],['Ancien poly complet',D('1FOEqxxJA_DEQK6elz14IKN49abkMoraM')]],
+  annales:[['Sujet 2025 (mail du 20/09)',M()],['Dossier annales',F('1YJhw9p77tH78fKILfpPCGk7Im_VNKTLt')]],
   fiche:[
    ['Le droit de l\'entreprise','Ensemble des règles qui encadrent la création, la vie et la disparition des entreprises. Il mélange droit commercial, des sociétés, du travail, fiscal, de l\'environnement et de la consommation. But : sécuriser les acteurs et protéger entrepreneur, partenaires, salariés et société.'],
    ['Sources','Constitution, lois (Code de commerce, Code du travail), règlements (décrets, arrêtés), jurisprudence, conventions collectives.'],
@@ -221,12 +223,12 @@ const SUBJ=[
    ['Acteurs','Dirigeants (gèrent et représentent), associés/actionnaires (apports, dividendes, vote en AG, info), salariés (lien de subordination), partenaires externes (fournisseurs, clients, banques, État).'],
    ['Formes','EI (pas de personnalité morale, IR). EURL / SASU (un seul associé). SNC (responsabilité illimitée et solidaire). SARL (2 à 100 associés). SA : 2 actionnaires min (7 si cotée), capital min 37 000 €, CA + DG ou directoire + conseil de surveillance, commissaire aux comptes obligatoire. SAS : souple, président obligatoire.'],
    ['Contrat','Art. 1101 C. civ. : accord de volontés qui crée, modifie, transmet ou éteint des obligations. Validité (art. 1128) : consentement, capacité, contenu licite et certain. Principes : force obligatoire (1103), bonne foi (1104), liberté contractuelle (1102). Contrat de société : apports + participation aux résultats + affectio societatis.'],
-   ['Difficultés et fin','Préventif : mandat ad hoc, conciliation, sauvegarde. Cessation des paiements = actif disponible insuffisant pour les dettes exigibles, à déclarer sous 45 jours. Puis redressement judiciaire (plan) ou liquidation judiciaire. Étapes de la fin : dissolution, liquidation, radiation du RCS.'],
-   ['Pièges du cas pratique 2025','Un mineur (17 ans) n\'a pas la capacité pour s\'engager seul. En SA, l\'apport en industrie (expérience, réseau) n\'est pas admis au capital. Le DG est révocable à tout moment par le CA. 4 mois de salaires impayés : vérifier la cessation des paiements.']],
-  tasks:[['s1','Séance 1 : définition, sources, personne morale, acteurs'],['s2','Séance 2 : formes juridiques (EI, SARL, SA, SAS…)'],['s3','Séance 3 : fonctionnement de la SA, contrat, contrat de société'],['s4','Séance 4 : difficultés, procédures collectives, fin de vie'],['fiche','Apprendre la fiche express (ci-dessous)'],['annale','Sujet 2025 en 1 h chrono (5 questions de cours + cas SA)',M('1a0be4f1975525e2')]]},
+   ['Difficultés et fin','Préventif : mandat ad hoc, conciliation, sauvegarde. Cessation des paiements = actif disponible insuffisant pour les dettes exigibles, à déclarer sous 45 jours. Puis redressement judiciaire (plan) ou liquidation judiciaire. Étapes de la fin : dissolution, liquidation, radiation du RCS.']],
+  pieges:['Un mineur de 17 ans ne peut pas s\'engager seul : il lui faut ses représentants légaux.','En SA, un apport en industrie (expérience, réseau) n\'entre pas dans le capital.','Le DG d\'une SA est révocable à tout moment par le conseil d\'administration.','4 mois de salaires impayés : pense à vérifier s\'il y a cessation des paiements.','Le sujet dure 1 h : 10 points de cours et 10 points de cas pratique. Garde 30 min pour le cas.'],
+  tasks:[['s1','Séance 1 : définition, sources, personne morale, acteurs'],['s2','Séance 2 : formes juridiques (EI, SARL, SA, SAS…)'],['s3','Séance 3 : fonctionnement de la SA, contrat, contrat de société'],['s4','Séance 4 : difficultés, procédures collectives, fin de vie'],['fiche','Apprendre la fiche'],['annale','Sujet 2025 en 1 h chrono',M()]]},
  {id:'mgmt',name:'Management de projets',c:'#c9d3e6',ex:{date:'2027-01-11',time:'13:15–15:15',room:'salle à confirmer'},
   extra:[{t:'Contrôle continu (TD1 13h15–15h15 · TD2 15h30–17h30)',date:'2026-12-15',room:'A105'}],
-  links:[['Cours 14 h (mail M. Guirat)',M('1a0be4f1975525e2')]],
+  cours:[['Cours complet 14 h (mail du 29/11)',M()]],annales:[],
   fiche:[
    ['Projet','Effort temporaire pour créer un produit, un service ou un résultat unique (PMBOK). Temporaire, unique, sous contraintes. À distinguer d\'une opération (activité répétitive). Cycle : initiation → planification → exécution → clôture.'],
    ['Démarrage','Cahier des charges : contexte, objectifs SMART (spécifique, mesurable, atteignable, réaliste, temporel), contraintes (temps, budget, ressources, technique, légal), livrables. Charte projet : document court qui officialise le lancement (objectif, budget, délais, acteurs).'],
@@ -234,20 +236,46 @@ const SUBJ=[
    ['Planifier','Gantt : tâches sur un axe de temps. Dépendances FS, SS, FF, SF. Chemin critique : suite de tâches qui fixe la durée minimale ; un retard dessus retarde tout le projet.'],
    ['Coûts, qualité, risques','Coûts humains, matériels, logiciels. Qualité : prévention, contrôle, correction. Risques : identifier → évaluer (probabilité × impact) → mitiger (éviter, réduire, transférer, accepter).'],
    ['Suivi et clôture','Suivi de l\'avancement, du budget et des délais, plus un plan de communication par public. Clôture : livraison, validation, archivage, puis RETEX (forces, faiblesses, leçons).']],
-  tasks:[['m12','Modules 1–2 : projet, cycle de vie, CdC, SMART, charte'],['m3','Module 3 : WBS et structuration'],['m4','Module 4 : Gantt, dépendances, chemin critique'],['m5','Module 5 : coûts, qualité, risques'],['m67','Modules 6–7 : suivi, communication, clôture, RETEX'],['ex','S\'entraîner : faire un WBS + Gantt d\'un mini-projet'],['fiche','Apprendre la fiche express']]},
- {id:'maths',name:'Ingénierie Mathématique 1',c:'#c9d3e6',ex:{date:'2027-01-13',time:'13:30–15:30',room:'A022 Amphi'},links:[['Dossier annales',F('1zqnpyMShyDuNgHnMuYnLU8PIOVmZDXcC')]],tasks:[
-  ['cours','Relire le cours (Fourier, Gram-Schmidt, intégrales)'],['fiche','Fiche de formules'],['td','Refaire les TD'],
-  ['cc1819','CC 2018-2019',D('1H6ESpEglRKpTDlJVj1PlNBAH7a4dMgWX')],['cc1920','CC 2019-2020',D('1Q5h8cydjUdCWNAEgeFXLkaxy93ki_jM4')],
-  ['cc2021','CC 2020-2021',D('1nYXkNRG9-ssBrPJZTdmCKdUcMvfJNOsg')],['ex2021','Examen 2020-2021',D('19KNDpDSuqljZajYVElsQI23SNojInHD8')],
-  ['ex2223','Examen 2022-2023',D('1Au7mv8MzFkzTbr5EI-kNJYZWVJhUz7rW')],['cc2324','CC 2023-2024',D('1dXn_ra3YjS4utq6l0wc3pz8wZjO7Iynk')],
-  ['ex2324','Examen 2023-2024',D('1Q_Tg01XhLSn3xM0QHbaZK3LUwZRLaLFL')]]},
- {id:'be',name:"Bureau d'étude",c:'#c9d3e6',ex:{date:'2027-01-18',time:'soutenances du 18 au 22/01',room:'ton créneau est à confirmer'},links:[],tasks:[['rapport','Finir le rapport'],['slides','Préparer les slides'],['repet','Répéter la soutenance (chrono)']]},
- {id:'bdd',name:'Bases de données',c:'#c9d3e6',ex:{date:'2027-01-25',time:'13:30–15:30',room:'A022 Amphi / A117'},links:[['Cours',F('1dBxBr5UDB5_8xu5UJuqllaFNtZYcEzDp')],['Dossier',F('1LVspoTYZbpXX4zzRqE88cub9Gg5tC-pn')]],tasks:[
-  ['cours','Relire le cours'],['fiche','Fiche SQL + modèle relationnel'],['td','Refaire les requêtes des TD']]},
+  pieges:['« Faire une appli utile » n\'est pas SMART : il faut un chiffre et une date.','Une contrainte est imposée (date, budget) ; un objectif est ce qu\'on vise.','Chemin critique : additionne les durées des tâches enchaînées, la plus longue chaîne donne la durée du projet.','Le WBS découpe le travail, pas le temps : c\'est le Gantt qui place les tâches dans le temps.'],
+  tasks:[['m12','Modules 1–2 : projet, cycle de vie, CdC, SMART, charte'],['m3','Module 3 : WBS et structuration'],['m4','Module 4 : Gantt, dépendances, chemin critique'],['m5','Module 5 : coûts, qualité, risques'],['m67','Modules 6–7 : suivi, communication, clôture, RETEX'],['ex','S\'entraîner : faire un WBS + Gantt d\'un mini-projet'],['fiche','Apprendre la fiche']]},
+ {id:'maths',name:'Ingénierie Mathématique 1',c:'#c9d3e6',ex:{date:'2027-01-13',time:'13:30–15:30',room:'A022 Amphi'},
+  cours:[],annales:[['Examen 2023-2024',D('1Q_Tg01XhLSn3xM0QHbaZK3LUwZRLaLFL')],['Examen 2022-2023',D('1Au7mv8MzFkzTbr5EI-kNJYZWVJhUz7rW')],['Examen 2020-2021',D('19KNDpDSuqljZajYVElsQI23SNojInHD8')],['Tous les CC',F('1zqnpyMShyDuNgHnMuYnLU8PIOVmZDXcC')]],
+  fiche:[
+   ['Séries de Fourier','f périodique de période T, ω = 2π/T. Coefficients complexes : cₙ = (1/T)∫ sur une période de f(t)e^(−inωt) dt. Réels : aₙ = cₙ + c₋ₙ et bₙ = i(cₙ − c₋ₙ). Série : S(t) = a₀/2 + Σ (aₙ cos nωt + bₙ sin nωt). f paire → bₙ = 0 ; f impaire → aₙ = 0.'],
+   ['Théorème de Dirichlet','Si f est C¹ par morceaux, la série converge vers (f(t⁺) + f(t⁻))/2. Aux points où f est continue, c\'est f(t). C\'est lui qu\'on cite pour « donner la somme de la série ».'],
+   ['Calculer une somme Σ','On évalue S(t) en un point bien choisi (souvent t = 0 ou t = T/2) avec Dirichlet. Pour Σ|cₙ|², on utilise Parseval : (1/T)∫|f|² = Σ|cₙ|².'],
+   ['Laplace','L[f](z) = ∫₀^∞ f(t)e^(−zt) dt, f causale. À connaître : L[1] = 1/z, L[tⁿ] = n!/zⁿ⁺¹, L[e^(−at)] = 1/(z+a), L[t e^(−at)] = 1/(z+a)². Dérivées : L[y\'] = zY − y(0), L[y\'\'] = z²Y − z y(0) − y\'(0). Translation : L[e^(−at)f] = F(z+a).'],
+   ['Résoudre une EDO avec Laplace','1) Transformer l\'équation. 2) Isoler Y(z). 3) Décomposer en éléments simples (a/(z+1) + b/(z+1)² + c/(z+4)…). 4) Revenir à y(t) avec la table, en multipliant par γ(t).'],
+   ['Transformée de Fourier','f̂(λ) = ∫ f(t)e^(−2iπλt) dt. e^(−at)γ(t) → 1/(a + 2iπλ). e^(at)γ(−t) → 1/(a − 2iπλ). Donc e^(−a|t|) → 2a/(a² + 4π²λ²). Dérivée : (f\')^ = 2iπλ·f̂. Pour une EDO : transformer, isoler ŷ, reconnaître une transformée connue.'],
+   ['Gram-Schmidt','P₀ = e₀, puis Pₖ = eₖ − Σᵢ<ₖ (⟨eₖ,Pᵢ⟩/⟨Pᵢ,Pᵢ⟩)·Pᵢ. Avec le poids e^(−x²) : Jₙ = ∫ xⁿe^(−x²) dx, J₀ = √π, Jₙ = 0 si n impair, et par IPP Jₙ₊₂ = ((n+1)/2)·Jₙ.']],
+  pieges:['Ne pas oublier c₀ (ou a₀/2) dans la série.','Aux points de discontinuité, la somme vaut la moyenne des limites, pas f(t).','Laplace : bien recopier les conditions initiales y(0) et y\'(0) avec leur signe.','Seule la calculatrice de l\'établissement est autorisée, pas de documents.','Le sujet type : 1 exercice Fourier (série), 1 Laplace (EDO), 1 transformée de Fourier.'],
+  tasks:[['fourier','Séries de Fourier + Dirichlet + Parseval'],['laplace','Laplace : table + EDO + éléments simples'],['tf','Transformée de Fourier + EDO'],['gs','Produit scalaire, Gram-Schmidt, intégrales Jₙ'],['fiche','Apprendre la fiche de formules'],
+   ['cc1819','CC 2018-2019',D('1H6ESpEglRKpTDlJVj1PlNBAH7a4dMgWX')],['cc1920','CC 2019-2020',D('1Q5h8cydjUdCWNAEgeFXLkaxy93ki_jM4')],['cc2021','CC 2020-2021',D('1nYXkNRG9-ssBrPJZTdmCKdUcMvfJNOsg')],['ex2021','Examen 2020-2021',D('19KNDpDSuqljZajYVElsQI23SNojInHD8')],['ex2223','Examen 2022-2023',D('1Au7mv8MzFkzTbr5EI-kNJYZWVJhUz7rW')],['cc2324','CC 2023-2024',D('1dXn_ra3YjS4utq6l0wc3pz8wZjO7Iynk')],['ex2324','Examen 2023-2024',D('1Q_Tg01XhLSn3xM0QHbaZK3LUwZRLaLFL')]]},
+ {id:'be',name:"Bureau d'étude",c:'#c9d3e6',ex:{date:'2027-01-18',time:'soutenances du 18 au 22/01',room:'ton créneau est à confirmer'},cours:[],annales:[],
+  fiche:[['Méthode soutenance','Plan simple : contexte et objectif, ce que vous avez fait, résultats et démo, difficultés, ce qui reste à faire. Une idée par slide, peu de texte, des schémas. Répartissez la parole et chronométrez-vous.'],['Questions du jury','Préparez 3 réponses : pourquoi ce choix technique, ce que vous feriez autrement, la part de chacun.']],
+  pieges:['Dépasser le temps : répète au chrono au moins 2 fois.','Démo en direct : prévois une vidéo de secours.'],
+  tasks:[['rapport','Finir le rapport'],['slides','Préparer les slides'],['repet','Répéter la soutenance (chrono)']]},
+ {id:'bdd',name:'Bases de données',c:'#c9d3e6',ex:{date:'2027-01-25',time:'13:30–15:30',room:'A022 Amphi / A117'},
+  cours:[['Cours 1 : SGBD, modèle relationnel, algèbre',D('16DI5yskP7Plz-_oGIst29Lvwcyikqkau')],['Cours 2 : SQL',D('1xaE0OuT7bZAeOAulRswmyshZW41jx5_b')],['Dossier cours',F('1dBxBr5UDB5_8xu5UJuqllaFNtZYcEzDp')]],
+  annales:[['TD1 Algèbre relationnelle',D('1fMqWnu5JJ7SFyZ7DxAdK4De7f5wgf8GN')],['Dossier TD',F('19qjgNMTQYfQ_2uVRjWUn-Y0vHXlPl1LY')]],
+  fiche:[
+   ['SGBD','Logiciel qui gère une base de données partagée. But principal : indépendance entre données et programmes (physique : le stockage peut changer ; logique : le schéma peut évoluer). 4 niveaux : externe (vues), conceptuel, logique, physique.'],
+   ['Modèle relationnel (Codd)','Domaine = ensemble de valeurs atomiques. Relation (table) = sous-ensemble du produit cartésien de domaines. Schéma : Voiture(NumImmat, Marque, Type). Clé primaire : identifie une ligne, jamais nulle. Clé étrangère : pointe vers la clé d\'une autre table, la valeur doit y exister.'],
+   ['Algèbre relationnelle','Ensemblistes (même schéma) : union, intersection, différence. Produit cartésien : toutes les combinaisons. Projection : garder des colonnes. Restriction (sélection) : garder des lignes selon une condition. Jointure naturelle : produit cartésien + égalité des attributs communs.'],
+   ['SELECT','SELECT colonnes FROM tables WHERE condition. Exécution : FROM, puis WHERE (lignes), puis SELECT (colonnes). Renommer : AS. Conditions : AND, OR, NOT (priorité NOT > AND > OR), IN, BETWEEN, LIKE (_ = un caractère, % = n\'importe quelle suite), IS NULL. Tri : ORDER BY col ASC|DESC.'],
+   ['Agrégats et groupes','COUNT, SUM, AVG, MIN, MAX. GROUP BY découpe en groupes. Chaque colonne du SELECT doit être agrégée ou dans le GROUP BY. WHERE filtre les lignes avant le groupage, HAVING filtre les groupes après.'],
+   ['Jointures et sous-requêtes','Jointure : FROM A, B WHERE A.k = B.k (ou JOIN … ON). Alias : FROM Etudiant E. Sous-requêtes : IN, EXISTS, ANY, ALL (ex. effectif >= ALL (SELECT effectif …)). UNION, INTERSECT, EXCEPT.'],
+   ['Modifier et définir','INSERT INTO t(cols) VALUES(…). UPDATE t SET col = … WHERE …. DELETE FROM t WHERE …. CREATE TABLE t (col TYPE, …), DROP TABLE, CREATE VIEW v AS SELECT ….']],
+  pieges:['Oublier la condition de jointure = produit cartésien géant.','WHERE ne peut pas contenir COUNT/AVG : c\'est HAVING.','On teste NULL avec IS NULL, jamais avec = NULL.','DELETE ou UPDATE sans WHERE touche toute la table.','Max d\'une table : WHERE x = (SELECT MAX(x) …) ou >= ALL.'],
+  tasks:[['c1','Cours 1 : SGBD, modèle relationnel, algèbre'],['c2','Cours 2 : SQL (SELECT, GROUP BY, HAVING, sous-requêtes)'],['lmd','INSERT, UPDATE, DELETE, CREATE TABLE, vues'],['td','Refaire le TD1 d\'algèbre relationnelle',D('1fMqWnu5JJ7SFyZ7DxAdK4De7f5wgf8GN')],['req','Écrire 10 requêtes SQL à la main'],['fiche','Apprendre la fiche']]},
  {id:'anglais',name:'Anglais LV1',c:'#c9d3e6',ex:{date:'2027-01-25',time:'10:15–12:15',room:'A105 + Grand Amphi'},
-  extra:[{t:'Contrôle (groupe A. Podvin)',date:'2027-01-04',time:'10:15–12:15',room:'A117'}],links:[],tasks:[['vocab','Revoir le vocabulaire des TD'],['oral','Préparer l\'oral / l\'expression'],['cc','Réviser pour le contrôle du 04/01 (si groupe Podvin)']]},
+  extra:[{t:'Contrôle (groupe A. Podvin)',date:'2027-01-04',time:'10:15–12:15',room:'A117'}],cours:[],annales:[],
+  fiche:[['Méthode','Revois le vocabulaire des TD par thème, prépare des connecteurs (however, moreover, whereas, as a result) et 2 ou 3 structures pour donner ton avis. Relis tes temps : present perfect vs preterit.']],
+  pieges:['Present perfect pour un résultat actuel, preterit pour une date passée précise.'],
+  tasks:[['vocab','Revoir le vocabulaire des TD'],['oral','Préparer l\'oral / l\'expression'],['cc','Réviser pour le contrôle du 04/01 (si groupe Podvin)']]},
  {id:'gestion',name:"Gestion de l'entreprise",c:'#c9d3e6',ex:{date:'2027-01-26',time:'13:30–15:30',room:'A022 Amphi / A105'},
-  links:[['Cours + sujet 2025 (mail M. Guirat)',M('1a0be4f1975525e2')],['Dossier Drive',F('1xn6Ha56nMyStJV6oUA5Lthlhq__Tem4V')]],
+  cours:[['Cours 2026 de M. Guirat (mail du 19/10)',M()],['Ancien diaporama (Drive)',D('1OG_oxFpYdiZkSsQB1RCu8PPztvylBZ6D')]],
+  annales:[['Sujet 2025 (mail du 03/11)',M()],['Dossier Drive',F('1xn6Ha56nMyStJV6oUA5Lthlhq__Tem4V')]],
   fiche:[
    ['Entreprise','Organisation qui combine des ressources humaines, financières et matérielles pour produire des biens ou services. Finalités : économiques (rentabilité, pérennité), sociales (emploi, bien-être), sociétales (RSE). Système ouvert : entrées → transformation → sorties, en échange avec son environnement.'],
    ['Parties prenantes','Internes : salariés, dirigeants, actionnaires. Externes : clients, fournisseurs, banques, État. Cycle de vie : création, croissance, maturité, déclin.'],
@@ -255,18 +283,53 @@ const SUBJ=[
    ['Structures','Hiérarchique : clair mais lent. Fonctionnelle (par métier) : expertise mais cloisonnement. Divisionnelle (produit, marché, zone) : autonomie mais coûts. Matricielle : coopération mais double hiérarchie. En réseau : souple mais dépendant des partenaires.'],
    ['Finance','Bilan : actif (ce qu\'elle possède) et passif (capitaux propres + dettes). Résultat = produits − charges. Liquidité = actifs CT / dettes CT. Endettement = dettes / capitaux propres. Charges fixes (loyer, salaires) ≠ charges variables (matières, énergie selon l\'activité).'],
    ['Marketing','Segmentation → ciblage → positionnement. Mix 4P : produit, prix, place (distribution), promotion (communication).'],
-   ['RH et stratégie','Maslow (physiologique → sécurité → appartenance → estime → accomplissement). Herzberg : facteurs d\'hygiène vs facteurs de motivation. Recrutement : besoin → sourcing → sélection → intégration. Stratégie : vision, mission, valeurs, SWOT.'],
-   ['Calcul du sujet 2025','CA 1 000 000 €, charges fixes 150 000 €, charges variables 220 000 € → résultat net (simplifié) = 1 000 000 − 150 000 − 220 000 = 630 000 €.']],
-  tasks:[['t1','Thème 1 : entreprise, finalités, système ouvert, parties prenantes'],['t2','Thème 2 : PESTEL et structures organisationnelles'],['t3','Thème 3 : bilan, résultat, ratios, marketing mix'],['t4','Thème 4 : RH, Maslow/Herzberg, stratégie, SWOT'],['fiche','Apprendre la fiche express'],['annale','Sujet 2025 en 2 h (cours + cas CEG : organigramme, PESTEL, RSE, résultat)',M('1a0be4f1975525e2')]]},
- {id:'infoind',name:'Informatique industrielle',c:'#c9d3e6',ex:{date:'2027-01-26',time:'09:00–11:00',room:'salle d\'examen'},links:[],tasks:[['cours','Relire les CM'],['td','Refaire les TD'],['tp','Revoir les TP']]},
- {id:'elec',name:'Systèmes électroniques',c:'#c9d3e6',ex:{date:'2027-01-27',time:'13:30–15:30',room:'salle à confirmer'},links:[['Cours',F('1BqEftKTsMeBqiglrMALgC31y1haeqAQn')],['Dossier',F('1Ouc-BY1_W0rMHl2RAV0JCsV1pnK2pSct')],['Moodle','https://moodle.univ-littoral.fr/course/view.php?id=3690']],tasks:[
-  ['cours','Relire les CM d\'électronique analogique'],['fiche','Fiche de formules'],['td','Refaire les TD'],['tp','Revoir le TP1']]},
- {id:'lv2',name:'LV2',c:'#c9d3e6',ex:{date:'2027-01-27',time:'09:00–11:00',room:'A022 Amphi'},links:[],tasks:[['rev','Réviser le vocabulaire et la grammaire']]},
- {id:'algo',name:'Algorithmique avancée & C',c:'#c9d3e6',ex:{date:'2027-01-28',time:'09:30–11:30',room:'salle à confirmer'},links:[['Annales',F('1lbm2RvFVrvDi7Fu9ISBjHj0B_4MhczhX')],['DS',F('1Y1h9QcL1nAwvTb6Kib8Wbvka9bYDMPLA')],['Corrections TP',F('1LN4AIa0wvCj0oHgnnfat2X0-dp9eEu6X')]],tasks:[
-  ['cours','Relire le cours (listes, tas, hachage, arbres)'],['fiche','Fiche structures + complexités'],['tp','Refaire les TP en C sans regarder'],
-  ['ex2223','Examen 2022-2023 (2 h)',D('1RTzAYeBkFwteUEX9i9aIPPzZQBQ1ma2B')],['ex2324','Examen 2023-2024 (2 h)',D('11yB-4pCRchx8SNJTUQBC6Z9S5xDzsdcl')]]},
- {id:'se',name:"Systèmes d'exploitation",c:'#c9d3e6',ex:{date:'2027-01-29',time:'08:00–10:00',room:'A022 Amphi / A105'},links:[['Dossier',F('12IZ_YwCJToi4fMfHISBKs6Yu8zkpgv7b')]],tasks:[
-  ['cours','Relire le cours'],['fiche','Fiche commandes et notions clés'],['tp','Revoir les TP et ton compte-rendu']]}
+   ['RH et stratégie','Maslow (physiologique → sécurité → appartenance → estime → accomplissement). Herzberg : facteurs d\'hygiène vs facteurs de motivation. Recrutement : besoin → sourcing → sélection → intégration. Stratégie : vision, mission, valeurs, SWOT.']],
+  pieges:['Calcul du sujet 2025 : 1 000 000 − 150 000 − 220 000 = 630 000 € de résultat (avant impôt).','Un « effet externe négatif » est subi par un tiers sans compensation (ex. pollution).','Organigramme : la direction en haut, puis chaque service avec son responsable.','PESTEL = macro ; les 5 forces (clients, fournisseurs…) = micro. Ne les mélange pas.'],
+  tasks:[['t1','Thème 1 : entreprise, finalités, système ouvert, parties prenantes'],['t2','Thème 2 : PESTEL et structures organisationnelles'],['t3','Thème 3 : bilan, résultat, ratios, marketing mix'],['t4','Thème 4 : RH, Maslow/Herzberg, stratégie, SWOT'],['fiche','Apprendre la fiche'],['annale','Sujet 2025 en 2 h (cas CEG)',M()]]},
+ {id:'infoind',name:'Informatique industrielle',c:'#c9d3e6',ex:{date:'2027-01-26',time:'09:00–11:00',room:'salle d\'examen'},cours:[],annales:[],
+  fiche:[['Pas encore de cours trouvé','Je n\'ai rien trouvé pour cette matière dans ton Drive ni tes mails. Ajoute le lien de ton cours ou envoie-le-moi et je ferai la fiche.']],pieges:[],
+  tasks:[['cours','Relire les CM'],['td','Refaire les TD'],['tp','Revoir les TP']]},
+ {id:'elec',name:'Systèmes électroniques',c:'#c9d3e6',ex:{date:'2027-01-27',time:'13:30–15:30',room:'salle à confirmer'},
+  cours:[['CM Électronique analogique',D('1ntzGCz6b_mFKh0bqxLIoAcq9dvOdFW7Q')],['Moodle du cours','https://moodle.univ-littoral.fr/course/view.php?id=3690']],annales:[],
+  fiche:[
+   ['Lois de base','Nœuds : somme des courants entrants = somme des sortants. Mailles : la somme des tensions sur une boucle est nulle. U_AB = V_A − V_B. Ohm : u = Z·i avec Z_R = R, Z_L = jLω, Z_C = 1/(jCω).'],
+   ['Continu et haute fréquence','En continu, un condensateur est un circuit ouvert et une bobine un fil. En haute fréquence, c\'est l\'inverse : C devient un fil, L un circuit ouvert.'],
+   ['Diviseurs','Tension : U = E·R₂/(R₁+R₂). Courant : I₁ = I·R₂/(R₁+R₂) (le courant passe surtout par la plus petite résistance).'],
+   ['Quadripôles','4 matrices selon ce qu\'on exprime : Z (v en fonction de i), Y (i en fonction de v), H (hybride), A (chaîne, pratique en cascade). Passif : z₁₂ = z₂₁. Symétrique : z₁₁ = z₂₂. Grandeurs : impédance d\'entrée, impédance de sortie, gain Av = u₂/u₁.'],
+   ['Bode et bande passante','Gain en dB = 20·log|T(jω)|. Bande passante à −3 dB : fréquences où le gain reste au-dessus du maximum moins 3 dB.'],
+   ['AOP idéal','Gain infini, Ze infinie (i⁺ = i⁻ = 0), Zs nulle. En régime linéaire (contre-réaction sur l\'entrée −) : V⁺ = V⁻. TRMC = 20·log(Ad/Amc).'],
+   ['Montages à AOP','Suiveur : Vs = Ve. Inverseur : Vs = −(R₂/R₁)·Ve (R₂ en contre-réaction). Non inverseur : Vs = (1 + R₂/R₁)·Ve. Additionneur inverseur : Vs = −R·(V₁/R₁ + V₂/R₂ + …). Intégrateur : Vs = −(1/RC)∫Ve dt (pente −20 dB/décade). Dérivateur : Vs = −RC·dVe/dt.']],
+  pieges:['Avant de poser V⁺ = V⁻, vérifie que la contre-réaction arrive bien sur l\'entrée −.','Impédances en parallèle : Z₁Z₂/(Z₁+Z₂), pas une somme.','Le gain en dB d\'un rapport 10 vaut 20 dB, pas 10.'],
+  tasks:[['bases','Rappels : lois, impédances, diviseurs'],['quad','Quadripôles : matrices Z, Y, H, A'],['bode','Bode et bande passante'],['aop','AOP : les 7 montages par cœur'],['td','Refaire les TD'],['tp','Revoir le TP1'],['fiche','Apprendre la fiche']]},
+ {id:'lv2',name:'LV2',c:'#c9d3e6',ex:{date:'2027-01-27',time:'09:00–11:00',room:'A022 Amphi'},cours:[],annales:[],
+  fiche:[['Méthode','Vocabulaire par thème, 10 phrases types pour te présenter et donner ton avis, et les temps principaux.']],pieges:[],
+  tasks:[['rev','Réviser le vocabulaire et la grammaire']]},
+ {id:'algo',name:'Algorithmique avancée & C',c:'#c9d3e6',ex:{date:'2027-01-28',time:'09:30–11:30',room:'salle à confirmer'},
+  cours:[['Cours : piles et files',D('1uz7kiwSVMQrD2sxsmh7ZiKOxak_1t9xW')],['Dossier cours',F('1mM7btuGKQuVQuVM5X8idXh09_Gok9sZ_')],['Corrections TP',F('1LN4AIa0wvCj0oHgnnfat2X0-dp9eEu6X')]],
+  annales:[['Examen 2023-2024',D('11yB-4pCRchx8SNJTUQBC6Z9S5xDzsdcl')],['Examen 2022-2023',D('1RTzAYeBkFwteUEX9i9aIPPzZQBQ1ma2B')],['DS',F('1Y1h9QcL1nAwvTb6Kib8Wbvka9bYDMPLA')]],
+  fiche:[
+   ['Pile et file','Pile = LIFO : on empile et dépile au sommet (push/pop). Usages : appels de fonctions, parcours en profondeur, évaluation d\'expressions. File = FIFO : on enfile en queue, on défile en tête. Usages : file d\'attente, parcours en largeur. En C : liste chaînée (struct element {int valeur; struct element *suivant;}), la file garde un pointeur tête et un pointeur queue.'],
+   ['Tas min en tableau','Arbre tassé à gauche, chaque parent ≤ ses fils. Tas binaire (indices depuis 0) : fils de i en 2i+1 et 2i+2, père en (i−1)/2. Tas ternaire : fils en 3i+1, 3i+2, 3i+3, père en (i−1)/3. Insertion : on ajoute en fin puis on fait remonter (échanges avec le père), O(log n). Suppression du min : le dernier prend la place de la racine, puis on le fait descendre vers le plus petit fils.'],
+   ['Table de hachage','h(c) = c mod m. Collisions par chaînage externe : chaque case contient une liste des clés qui tombent dessus. Pour supprimer, on retire la clé de sa liste.'],
+   ['Arbre binaire de recherche','Tout le sous-arbre gauche < nœud < tout le sous-arbre droit. Insertion : on descend à gauche ou à droite jusqu\'à une place libre. Suppression : feuille → on l\'enlève ; un fils → le fils prend sa place ; deux fils → on le remplace par son successeur (plus petit du sous-arbre droit). Parcours infixe = valeurs triées. Recherche en O(hauteur).'],
+   ['Graphes','Matrice d\'adjacence n×n : mat[i][j] = 1 si arc i→j. Ajouter ou supprimer un arc : O(1). Compter les successeurs de i : parcourir la ligne i, O(n). Parcours en profondeur avec une pile (ou en récursif), en largeur avec une file. Sommets accessibles depuis s = ceux visités par le parcours.'],
+   ['Fonctions récursives sur arbres','Toujours traiter le cas arbre vide (NULL) d\'abord. compare(a,b) : les deux NULL → 1 ; un seul NULL → 0 ; sinon même valeur && compare(fg) && compare(fd). Valeurs entre a et b : n\'explore à gauche que si valeur > a, à droite que si valeur < b.']],
+  pieges:['Vérifier qu\'un tableau est un tas : chaque parent doit être ≤ TOUS ses fils.','Pour modifier la racine d\'un arbre dans une fonction, passe un Noeud** ou renvoie la nouvelle racine.','malloc : teste le retour NULL ; pense au free.','Documents papier autorisés : imprime cette fiche et tes TP corrigés.','Le sujet type : tas, ABR, graphe, et une table de hachage.'],
+  tasks:[['pf','Piles et files (cours 3)',D('1uz7kiwSVMQrD2sxsmh7ZiKOxak_1t9xW')],['tas','Tas min : insertion, suppression, tas ternaire'],['hash','Tables de hachage (chaînage)'],['abr','ABR : insertion, suppression, fonctions récursives'],['graphe','Graphes : matrice, DFS/BFS'],['tp','Refaire les TP en C sans regarder'],['fiche','Apprendre la fiche'],
+   ['ex2223','Examen 2022-2023 (2 h)',D('1RTzAYeBkFwteUEX9i9aIPPzZQBQ1ma2B')],['ex2324','Examen 2023-2024 (2 h)',D('11yB-4pCRchx8SNJTUQBC6Z9S5xDzsdcl')]]},
+ {id:'se',name:"Systèmes d'exploitation",c:'#c9d3e6',ex:{date:'2027-01-29',time:'08:00–10:00',room:'A022 Amphi / A105'},
+  cours:[['Cours : Shell Bash',D('1jSbOZjE_VqUIwLh4qR484YPyN9szwtkY')],['Dossier cours',F('1IXSAH2oQMRDBMTm6O9thp4r5jEaKlMYu')]],annales:[],
+  fiche:[
+   ['find','find répertoire critères actions. -name \'*s*\', -type f|d, -size +200k, -mtime -3 (modifié il y a moins de 3 jours), -user, -perm 755, -print, -exec cmd {} \\; Pour entrer dans un répertoire il faut les droits r et x.'],
+   ['Droits','r = 4, w = 2, x = 1, pour propriétaire / groupe / autres. 755 = rwxr-xr-x. 644 = rw-r--r--. chmod u+x script pour le rendre exécutable.'],
+   ['Script bash','Première ligne #!/bin/bash. Commentaire avec #. Variable : nom=valeur (sans espace autour du =), lecture avec $nom ou ${nom}. declare -i x=1 pour un entier, declare -ir pour une constante. Variables d\'environnement : $HOME, $PATH, $USER, $SHELL.'],
+   ['Paramètres','$# nombre de paramètres, $1 $2… les valeurs, $* la liste, $0 le nom du script.'],
+   ['Guillemets','\'…\' : tout est littéral. "…" : garde l\'interprétation de $, \\ et `. \\ protège le caractère suivant.'],
+   ['Tests [ … ]','Espaces obligatoires autour des crochets. Fichiers : -e existe, -f fichier, -d répertoire, -r -w -x droits, -s non vide. Chaînes : -z vide, -n non vide, =, !=. Nombres : -eq -ne -lt -gt -le -ge. Combiner : -a (et), -o (ou), ! (non).'],
+   ['Structures','if [ … ]; then …; elif …; else …; fi. while [ … ]; do …; done. for i in liste (ou *.txt); do …; done. case $x in oui) …;; non) …;; esac. Arithmétique : (( y = x + 2 )). break, continue, exit.'],
+   ['Tableaux','tab=(un deux trois), ${tab[1]}, tous : ${tab[@]}, taille : ${#tab[@]}. Associatif : declare -A t; t[\'un\']=uno.']],
+  pieges:['x = 5 avec des espaces ne marche pas : écris x=5.','[ $a -eq $b ] pour des nombres, [ "$a" = "$b" ] pour des chaînes.','Mets les variables entre guillemets si elles peuvent contenir des espaces.','Mon Drive n\'a que le chapitre Bash : vérifie les autres chapitres (processus, mémoire…) dans tes notes.'],
+  tasks:[['find','find et droits'],['bash','Scripts : variables, paramètres, guillemets'],['tests','Tests, if, boucles, case'],['tab','Tableaux bash'],['tp','Revoir les TP et ton compte-rendu'],['fiche','Apprendre la fiche']]}
 ];
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -333,8 +396,10 @@ function exams(){
 function subjects(){
  const open=new Set([...document.querySelectorAll('.sj[open]')].map(x=>x.dataset.id));
  $('#sjlist').innerHTML=SUBJ.map(s=>{const p=prog(s);return`<details class="sj" data-id="${s.id}"${open.has(s.id)?' open':''}><summary><div><b><i class="dot" style="background:${s.c}"></i>${esc(s.name)}</b><br><span>${p.d}/${p.n} fait</span></div><span class="pct">${Math.round(p.p*100)} %</span></summary>
- ${s.fiche?`<details class="fi"><summary>Fiche express</summary>${s.fiche.map(f=>`<p><b>${esc(f[0])}</b> ${esc(f[1])}</p>`).join('')}</details>`:''}
- ${s.links.length?`<div class="links">${s.links.map(l=>`<a href="${esc(l[1])}">${esc(l[0])} ↗</a>`).join('')}</div>`:''}
+ ${(s.cours||[]).length?`<div class="sec"><h4>Cours</h4><div class="links">${s.cours.map(l=>`<a href="${esc(l[1])}">${esc(l[0])} ↗</a>`).join('')}</div></div>`:`<div class="sec"><h4>Cours</h4><p class="none">Pas trouvé dans ton Drive ni tes mails.</p></div>`}
+ ${s.fiche?`<details class="fi"><summary>Fiche de révision</summary>${s.fiche.map(f=>`<p><b>${esc(f[0])}</b> ${esc(f[1])}</p>`).join('')}${(s.pieges||[]).length?`<div class="pg"><b>Pièges et astuces</b><ul>${s.pieges.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}</details>`:''}
+ ${(s.annales||[]).length?`<div class="sec"><h4>Annales et TD</h4><div class="links">${s.annales.map(l=>`<a href="${esc(l[1])}">${esc(l[0])} ↗</a>`).join('')}</div></div>`:''}
+ <div class="sec"><h4>À faire</h4></div>
  ${tasksOf(s).map(x=>{const on=!!S.done[x.k];return`<div class="task${on?' done':''}"><label>${esc(x.t)}${x.u?`<a href="${esc(x.u)}">Ouvrir dans Drive ↗</a>`:''}${x.custom?`<a href="#" data-rm="${s.id}|${x.custom}">supprimer</a>`:''}</label><button class="chk" data-k="${esc(x.k)}" aria-pressed="${on}" aria-label="Fait">${on?'✓':''}</button></div>`}).join('')}
  <form class="add" data-add="${s.id}"><input placeholder="Ajouter un chapitre…" aria-label="Nouveau chapitre"><button class="btn">Ajouter</button></form></details>`}).join('');
 }
